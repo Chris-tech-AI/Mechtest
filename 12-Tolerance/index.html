@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>机械设计公差查询 · 工程参考工具库</title>
+    <meta name="description" content="GB/T 1800.1-2009 / ISO 286-1 标准公差与孔轴配合在线查询：极限偏差、配合性质与间隙量速算，含公差带可视化。">
+    <meta name="theme-color" content="#1E40AF">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="机械设计公差查询 · GB/T 1800.1-2009">
+    <meta property="og:description" content="标准公差 IT01–IT18 与孔轴配合查询，含公差带可视化。">
+    <meta property="og:image" content="favicon-512.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=0.3">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=0.3">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=0.3">
+    <link rel="apple-touch-icon" href="favicon-512.png">
+    <link rel="stylesheet" href="../shared/tokens.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <div class="back-hub-bar">
+            <a class="back-hub" href="../index.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M10.5 6.8 5 12l5.5 5.2"/></svg>
+                返回工具库
+            </a>
+        </div>
+        <header class="header">
+            <h1>机械设计公差查询工具</h1>
+            <div class="subtitle">GB/T 1800.1-2009 / ISO 286-1 · 标准公差与孔轴配合查询</div>
+        </header>
+
+        <nav class="tab-bar" role="tablist" aria-label="查询模式">
+            <button class="tab-btn active" data-tab="single" id="tabbtn-single" role="tab" aria-selected="true" aria-controls="tab-single">单尺寸公差查询</button>
+            <button class="tab-btn" data-tab="fit" id="tabbtn-fit" role="tab" aria-selected="false" aria-controls="tab-fit">孔轴配合查询</button>
+            <button class="tab-btn" data-tab="table" id="tabbtn-table" role="tab" aria-selected="false" aria-controls="tab-table">公差速查表</button>
+            <button class="tab-btn" data-tab="reference" id="tabbtn-reference" role="tab" aria-selected="false" aria-controls="tab-reference">参考数据</button>
+        </nav>
+
+        <main>
+            <!-- 单尺寸公差查询 -->
+            <section id="tab-single" class="tab-panel active" role="tabpanel" aria-labelledby="tabbtn-single">
+                <div class="card">
+                    <div class="card-title">输入参数</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>基本尺寸 (mm)</label>
+                            <input type="number" id="single-dim" value="50" step="0.01" min="0.01" max="500">
+                        </div>
+                        <div class="form-group">
+                            <label>基本偏差代号</label>
+                            <select id="single-letter">
+                                <optgroup label="孔 (大写)">
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                    <option value="D">D</option>
+                                    <option value="E">E</option>
+                                    <option value="F">F</option>
+                                    <option value="G">G</option>
+                                    <option value="H" selected>H (基孔)</option>
+                                    <option value="JS">JS</option>
+                                </optgroup>
+                                <optgroup label="轴 (小写)">
+                                    <option value="h">h (基轴)</option>
+                                    <option value="g">g</option>
+                                    <option value="f">f</option>
+                                    <option value="e">e</option>
+                                    <option value="d">d</option>
+                                    <option value="c">c</option>
+                                    <option value="b">b</option>
+                                    <option value="a">a</option>
+                                    <option value="js">js</option>
+                                    <option value="k">k (过渡)</option>
+                                    <option value="m">m</option>
+                                    <option value="n">n</option>
+                                    <option value="p">p</option>
+                                    <option value="r">r (过盈)</option>
+                                    <option value="s">s</option>
+                                    <option value="t">t</option>
+                                    <option value="u">u</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>公差等级</label>
+                            <select id="single-grade">
+                                <option value="01">IT01</option>
+                                <option value="0">IT0</option>
+                                <option value="1">IT1</option>
+                                <option value="2">IT2</option>
+                                <option value="3">IT3</option>
+                                <option value="4">IT4</option>
+                                <option value="5">IT5</option>
+                                <option value="6">IT6</option>
+                                <option value="7" selected>IT7</option>
+                                <option value="8">IT8</option>
+                                <option value="9">IT9</option>
+                                <option value="10">IT10</option>
+                                <option value="11">IT11</option>
+                                <option value="12">IT12</option>
+                                <option value="13">IT13</option>
+                                <option value="14">IT14</option>
+                                <option value="15">IT15</option>
+                                <option value="16">IT16</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="quick-row">
+                        <span class="quick-label">常用组合:</span>
+                        <button class="chip" data-quick="H7">H7</button>
+                        <button class="chip" data-quick="h6">h6</button>
+                        <button class="chip" data-quick="H8">H8</button>
+                        <button class="chip" data-quick="h7">h7</button>
+                        <button class="chip" data-quick="H9">H9</button>
+                        <button class="chip" data-quick="g6">g6</button>
+                        <button class="chip" data-quick="k6">k6</button>
+                        <button class="chip" data-quick="p6">p6</button>
+                        <button class="chip" data-quick="f7">f7</button>
+                    </div>
+                </div>
+
+                <div id="single-result" class="result-card" style="display:none"></div>
+                <div id="single-empty" class="empty-hint">
+                    <div style="font-size:48px">📐</div>
+                    <div>输入尺寸并选择偏差代号, 自动计算公差带</div>
+                </div>
+            </section>
+
+            <!-- 孔轴配合查询 -->
+            <section id="tab-fit" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-fit">
+                <div class="card">
+                    <div class="card-title">输入参数</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>基本尺寸 (mm)</label>
+                            <input type="number" id="fit-dim" value="50" step="0.01" min="0.01" max="500">
+                        </div>
+                        <div class="form-group">
+                            <label>孔代号</label>
+                            <input type="text" id="fit-hole" value="H7" maxlength="4" placeholder="如 H7">
+                        </div>
+                        <div class="form-group">
+                            <label>轴代号</label>
+                            <input type="text" id="fit-shaft" value="g6" maxlength="4" placeholder="如 g6">
+                        </div>
+                    </div>
+
+                    <div class="quick-row">
+                        <span class="quick-label">常用配合:</span>
+                        <button class="chip" data-fit="H7/g6">H7/g6·间隙精密滑动</button>
+                        <button class="chip" data-fit="H7/h6">H7/h6·间隙定位</button>
+                        <button class="chip" data-fit="H8/h7">H8/h7·间隙中等</button>
+                        <button class="chip" data-fit="H7/f7">H7/f7·间隙可转动</button>
+                        <button class="chip" data-fit="H8/f7">H8/f7·间隙可转动</button>
+                        <button class="chip" data-fit="H8/e8">H8/e8·间隙大间隙</button>
+                        <button class="chip" data-fit="H9/d9">H9/d9·间隙大间隙</button>
+                        <button class="chip" data-fit="H11/c11">H11/c11·间隙粗糙</button>
+                        <button class="chip" data-fit="H7/js6">H7/js6·过渡小间隙/过盈</button>
+                        <button class="chip" data-fit="H7/k6">H7/k6·过渡精确定位</button>
+                        <button class="chip" data-fit="H7/m6">H7/m6·过渡稍紧</button>
+                        <button class="chip" data-fit="H7/n6">H7/n6·过渡较紧</button>
+                        <button class="chip" data-fit="H7/p6">H7/p6·过盈轻</button>
+                        <button class="chip" data-fit="H7/r6">H7/r6·过盈中</button>
+                        <button class="chip" data-fit="H7/s6">H7/s6·过盈重</button>
+                        <button class="chip" data-fit="H7/u6">H7/u6·过盈重</button>
+                        <button class="chip" data-fit="F8/h7">F8/h7·基轴制间隙</button>
+                        <button class="chip" data-fit="G7/h6">G7/h6·基轴制小间隙</button>
+                        <button class="chip" data-fit="K7/h6">K7/h6·基轴制过渡</button>
+                        <button class="chip" data-fit="P7/h6">P7/h6·基轴制过盈</button>
+                    </div>
+                </div>
+
+                <div id="fit-result" class="result-card" style="display:none"></div>
+                <div id="fit-empty" class="empty-hint">
+                    <div style="font-size:48px">⚙️</div>
+                    <div>输入尺寸和孔轴代号, 自动计算配合公差</div>
+                </div>
+            </section>
+
+            <!-- 公差速查表 -->
+            <section id="tab-table" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-table">
+                <div class="card">
+                    <div class="card-title">IT 标准公差数值表 (μm)</div>
+                    <div class="table-wrap">
+                        <table class="data-table" id="it-table">
+                            <thead><tr id="it-thead"></tr></thead>
+                            <tbody id="it-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">常用配合特性速查</div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>配合</th><th>性质</th><th>应用场景</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>H/g</strong></td><td>滑动间隙</td><td>滑阀, 一般滑动轴承</td></tr>
+                                <tr><td><strong>H/h</strong></td><td>零间隙</td><td>精确定心, 可拆连接</td></tr>
+                                <tr><td><strong>H/k, H/js</strong></td><td>过渡</td><td>键, 定位销 (可拆连接)</td></tr>
+                                <tr><td><strong>H/n, H/m</strong></td><td>过渡/微过盈</td><td>永久或半永久连接</td></tr>
+                                <tr><td><strong>H/p, H/r</strong></td><td>轻过盈</td><td>永久连接 (压力装配)</td></tr>
+                                <tr><td><strong>H/s, H/t</strong></td><td>中等过盈</td><td>传递较大扭矩的连接</td></tr>
+                                <tr><td><strong>H/u</strong></td><td>重过盈</td><td>高温重载永久连接</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 参考数据 -->
+            <section id="tab-reference" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-reference">
+                <div class="card">
+                    <div class="card-title">标准公差等级 (IT) 与加工方法</div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>IT 等级</th><th>加工方法 / 应用</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>IT01 ~ IT1</strong></td><td>量块、高精度基准、基准量规</td></tr>
+                                <tr><td><strong>IT2 ~ IT4</strong></td><td>高精度量规、检验用塞规、环规</td></tr>
+                                <tr><td><strong>IT5 ~ IT7</strong></td><td>磨削、精车、精镗、精铣、铰孔、拉削</td></tr>
+                                <tr><td><strong>IT8 ~ IT10</strong></td><td>普通车削、镗削、铣削、钻削、精冲</td></tr>
+                                <tr><td><strong>IT11 ~ IT13</strong></td><td>粗车、粗镗、钻削、冲压、压铸</td></tr>
+                                <tr><td><strong>IT14 ~ IT16</strong></td><td>铸造、锻造、焊接、砂型、热轧毛坯</td></tr>
+                                <tr><td><strong>IT17 ~ IT18</strong></td><td>粗毛坯、自由尺寸、非配合尺寸</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">常用优先配合及选用说明</div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>配合</th><th>性质</th><th>典型应用场景</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>H7/g6</strong></td><td>间隙·精密滑动</td><td>精密导轨、滑阀、高精度滑动轴承</td></tr>
+                                <tr><td><strong>H7/h6</strong></td><td>间隙·定位</td><td>定心套、定位销、可拆精密连接</td></tr>
+                                <tr><td><strong>H8/h7</strong></td><td>间隙·中等</td><td>一般定位、导向、可拆连接</td></tr>
+                                <tr><td><strong>H7/f7</strong></td><td>间隙·可转动</td><td>齿轮、皮带轮、联轴器与轴</td></tr>
+                                <tr><td><strong>H8/f7</strong></td><td>间隙·可转动</td><td>一般旋转零件、轴承衬套</td></tr>
+                                <tr><td><strong>H8/e8</strong></td><td>间隙·大间隙</td><td>高速旋转、长跨距轴承、热膨胀补偿</td></tr>
+                                <tr><td><strong>H9/d9</strong></td><td>间隙·大间隙</td><td>农业机械、一般旋转件、粗糙配合</td></tr>
+                                <tr><td><strong>H11/c11</strong></td><td>间隙·粗糙</td><td>粗糙结构件、焊接件、非精密连接</td></tr>
+                                <tr><td><strong>H7/js6</strong></td><td>过渡·小间隙/过盈</td><td>经常拆卸的定位配合、定心精度要求高</td></tr>
+                                <tr><td><strong>H7/k6</strong></td><td>过渡·精确定位</td><td>齿轮、联轴器与轴（小过盈/间隙）</td></tr>
+                                <tr><td><strong>H7/m6</strong></td><td>过渡·稍紧</td><td>不需键传递扭矩的定心配合</td></tr>
+                                <tr><td><strong>H7/n6</strong></td><td>过渡·较紧</td><td>较大过盈的过渡配合、冲击载荷定心</td></tr>
+                                <tr><td><strong>H7/p6</strong></td><td>过盈·轻</td><td>小型齿轮、皮带轮与轴（压力装配）</td></tr>
+                                <tr><td><strong>H7/r6</strong></td><td>过盈·中</td><td>连杆衬套、蜗轮轮缘与轮毂</td></tr>
+                                <tr><td><strong>H7/s6</strong></td><td>过盈·重</td><td>传递大扭矩的永久连接</td></tr>
+                                <tr><td><strong>H7/u6</strong></td><td>过盈·重</td><td>重载、高温下的永久连接</td></tr>
+                                <tr><td><strong>F8/h7</strong></td><td>基轴制·间隙</td><td>采用基轴制时的间隙配合</td></tr>
+                                <tr><td><strong>G7/h6</strong></td><td>基轴制·小间隙</td><td>基轴制精密滑动、导向</td></tr>
+                                <tr><td><strong>K7/h6</strong></td><td>基轴制·过渡</td><td>基轴制定心、可拆连接</td></tr>
+                                <tr><td><strong>P7/h6</strong></td><td>基轴制·过盈</td><td>基轴制轻过盈、压力装配</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">使用说明</div>
+                    <div class="table-wrap">
+                        <ol style="padding-left:20px;line-height:1.8;color:var(--text)">
+                            <li><strong>单尺寸公差查询</strong>：输入基本尺寸 (0.01 ~ 500 mm)，选择基本偏差代号（孔大写 A~JS、轴小写 a~u）和公差等级 IT01~IT16，结果自动显示上下偏差、极限尺寸和公差带图。</li>
+                            <li><strong>孔轴配合查询</strong>：输入基本尺寸后，直接输入孔、轴公差带代号（如 H7/g6），自动计算最大间隙/最小间隙、配合性质及配合公差带图。</li>
+                            <li><strong>颜色含义</strong>：绿色表示偏差/间隙值 ≥ 0；红色表示偏差/间隙值 &lt; 0（即过盈）。</li>
+                            <li><strong>速查表</strong>：提供 GB/T 1800.1-2009 常用 IT 等级公差数值及配合特性参考。</li>
+                            <li>本工具结果仅供工程参考，关键尺寸请以纸质标准 GB/T 1800.1-2009 或最新有效版本为准。</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div>本工具仅供参考, 关键设计请以纸质标准 GB/T 1800.1-2009 为准</div>
+        </footer>
+    </div>
+
+    <noscript>
+        <p style="text-align:center;padding:40px 20px;color:#64748b">
+            本工具的查询与公差带渲染依赖 JavaScript，当前浏览器已禁用它。
+            请在浏览器设置中开启后重新打开本页。
+        </p>
+    </noscript>
+    <script src="tolerance-data.js"></script>
+    <script src="preferred-data.js"></script>
+    <script src="preferred-fit-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

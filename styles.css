@@ -3,32 +3,8 @@
    配色：装饰色 #1E40AF (R30 G64 B175)，其余为中性灰阶 + 白
    ============================================================ */
 
-:root{
-  /* 装饰色系 */
-  --accent:      #1E40AF;             /* R30 G64 B175 */
-  --accent-2:    #2B52C8;
-  --accent-3:    #3F6BE4;
-  --accent-soft: rgba(30,64,175,.075);
-  --accent-line: rgba(30,64,175,.20);
-  --accent-glow: rgba(30,64,175,.22);
-
-  /* 中性色系 */
-  --ink:      #0D1526;
-  --ink-2:    #4B5768;
-  --ink-3:    #8B95A7;
-  --bg:       #F3F6FB;
-  --surface:  #FFFFFF;
-  --line:     #E4E9F1;
-  --line-2:   #EEF2F8;
-
-  --radius:  12px;
-  --radius-s: 9px;
-  --wrap: 1120px;
-
-  --mono: "JetBrains Mono","Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
-  --sans: "Inter","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;
-}
-
+/* 设计令牌已统一到 ../shared/tokens.css —— 本文件不再定义 :root。
+   若要改主题色 / 圆角 / 字体 / 阴影，改 tokens.css，不要在这里加。 */
 *,*::before,*::after{ box-sizing:border-box; }
 
 html{ scroll-behavior:smooth; }
@@ -96,6 +72,20 @@ h1,h2,h3{ margin:0; font-weight:650; letter-spacing:-.01em; }
 }
 .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
 
+/* 语言切换 */
+.lang{
+  display:flex; align-items:center; gap:2px; margin-left:-10px;
+  border:1px solid var(--line); border-radius:999px; padding:3px; background:#fff;
+}
+.lang button{
+  font:inherit; font-size:11.5px; line-height:1.2;
+  padding:4px 10px; border:0; border-radius:999px;
+  background:transparent; color:var(--ink-3); cursor:pointer;
+  transition:background .15s, color .15s;
+}
+.lang button:hover{ color:var(--accent); }
+.lang button.is-on{ background:var(--accent); color:#fff; }
+
 /* ============================ 首屏 ============================ */
 .hero{ position:relative; padding:76px 0 20px; }
 .hero__in{ position:relative; }
@@ -157,17 +147,6 @@ h1,h2,h3{ margin:0; font-weight:650; letter-spacing:-.01em; }
 .chip:hover{ border-color:var(--accent-line); color:var(--accent); }
 .chip.is-on{ background:var(--accent); border-color:var(--accent); color:#fff; }
 .chip b{ font-weight:500; opacity:.6; margin-left:5px; font-family:var(--mono); font-size:11px; }
-
-/* 数据条 */
-.stats{
-  display:flex; gap:46px; margin:38px 0 0; padding:20px 0 0;
-  border-top:1px dashed var(--accent-line);
-}
-.stats dt{
-  font-family:var(--mono); font-size:24px; font-weight:600; color:var(--accent);
-  line-height:1;
-}
-.stats dd{ margin:7px 0 0; font-size:12.5px; color:var(--ink-3); }
 
 /* 图纸角标 */
 .bl-corner{ position:absolute; width:16px; height:16px; opacity:.5; pointer-events:none; }
@@ -268,7 +247,6 @@ h1,h2,h3{ margin:0; font-weight:650; letter-spacing:-.01em; }
 .card.is-soon .card__foot .st{ color:var(--ink-3); }
 .card.is-soon .card__foot .st::before{ background:var(--ink-3); }
 
-.count{ margin:2px 0 0; font-family:var(--mono); font-size:11px; color:var(--ink-3); letter-spacing:.06em; }
 .empty{
   padding:44px 0; text-align:center; color:var(--ink-3);
   font-size:13.5px; border:1px dashed var(--accent-line); border-radius:var(--radius);
@@ -284,9 +262,6 @@ h1,h2,h3{ margin:0; font-weight:650; letter-spacing:-.01em; }
 }
 .about .sec__title{ border-bottom:0; padding-bottom:0; margin-bottom:12px; }
 .about p{ margin:0; max-width:760px; font-size:13.5px; color:var(--ink-2); }
-.about__list{ margin-top:16px; display:grid; gap:9px; }
-.about__list li{ display:flex; gap:12px; font-size:13px; color:var(--ink-2); }
-.about__list span{ font-family:var(--mono); font-size:11px; color:var(--accent); padding-top:2px; flex:none; }
 
 /* ============================ 页脚 ============================ */
 .foot{ border-top:1px solid var(--line); background:rgba(255,255,255,.7); }
@@ -318,7 +293,6 @@ h1,h2,h3{ margin:0; font-weight:650; letter-spacing:-.01em; }
 /* ============================ 响应式 ============================ */
 @media (max-width:860px){
   .nav{ display:none; }
-  .stats{ gap:32px; }
 }
 @media (max-width:600px){
   .wrap{ padding:0 18px; }
@@ -326,7 +300,11 @@ h1,h2,h3{ margin:0; font-weight:650; letter-spacing:-.01em; }
   .hero{ padding-top:52px; }
   .bl-corner{ display:none; }
   .grid{ grid-template-columns:1fr; }
-  .stats{ gap:26px; }
-  .stats dt{ font-size:20px; }
   .about__box{ padding:22px 20px; }
+  .search__kbd{ display:none; }
+  .lang button{ padding:4px 8px; font-size:11px; }
+}
+@media (max-width:420px){
+  .topbar__tag{ display:none; }
+  .lang{ margin-left:auto; }
 }

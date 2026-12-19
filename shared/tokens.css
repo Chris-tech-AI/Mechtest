@@ -1,0 +1,147 @@
+/* ============================================================
+   工程参考工具库 —— 共享设计令牌 (Design Tokens)
+   ============================================================
+
+   这是全站唯一的样式真源。任何模块页面都应该：
+
+     <link rel="stylesheet" href="../shared/tokens.css">
+     <link rel="stylesheet" href="styles.css">
+
+   并删掉自己 styles.css 里的 :root 定义。改主题色、圆角、字体、
+   阴影只改这一个文件，所有模块同步生效。
+
+   ------------------------------------------------------------
+   两套命名并存，为的是兼容已有页面：
+
+     规范名（新模块一律用这套）      旧名（别名，等价于左侧）
+     ───────────────────────────    ──────────────────────────
+     --accent     主色 / 装饰蓝      --primary
+     --accent-2   主色·深一档        --primary-dark
+     --ink        正文               --text
+     --ink-2      次级文字           --text-muted
+     --ink-3      弱化文字           --text-dim
+     --surface    卡片面             --card
+     --line       描边               --border
+     --line-2     浅描边             --border-soft
+
+   ------------------------------------------------------------
+   语义色（公差 / 偏差场景，遵循国内「红涨绿跌」惯例）：
+     --up   正偏差 / 增大     --down 负偏差 / 减小
+   ============================================================ */
+
+:root {
+  /* ---------- 主色（装饰蓝 R30 G64 B175）---------- */
+  --accent:      #1E40AF;
+  --accent-2:    #2B52C8;
+  --accent-3:    #3F6BE4;
+  --accent-soft: rgba(30, 64, 175, .075);
+  --accent-line: rgba(30, 64, 175, .20);
+  --accent-glow: rgba(30, 64, 175, .22);
+
+  /* ---------- 中性色 ---------- */
+  --ink:      #0D1526;   /* 正文 */
+  --ink-2:    #4B5768;   /* 次级文字 */
+  --ink-3:    #8B95A7;   /* 弱化文字 / 占位符 */
+  --bg:       #F3F6FB;   /* 页面底色 */
+  --surface:  #FFFFFF;   /* 卡片 / 面板 */
+  --line:     #E4E9F1;   /* 主描边 */
+  --line-2:   #EEF2F8;   /* 浅描边 / 分隔线 */
+
+  /* ---------- 语义色：偏差方向 ---------- */
+  --up:        #dc2626;   /* 正偏差 / 增大 */
+  --up-bg:     #fef2f2;
+  --down:      #16a34a;   /* 负偏差 / 减小 */
+  --down-bg:   #f0fdf4;
+
+  /* ---------- 辅助色 ---------- */
+  --warn:      #b45309;
+  --warn-bg:   #fef3c7;
+  --primary-light: #dbeafe;
+  --primary-soft:  #eff6ff;
+
+  /* ---------- 圆角 ---------- */
+  --radius:   12px;
+  --radius-s: 9px;
+  --radius-xs: 6px;
+
+  /* ---------- 阴影 ---------- */
+  --shadow:    0 1px 3px rgba(15, 23, 42, .06), 0 1px 2px rgba(15, 23, 42, .04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, .08), 0 2px 4px rgba(15, 23, 42, .04);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, .14), 0 4px 8px rgba(15, 23, 42, .06);
+
+  /* ---------- 版心 ---------- */
+  --wrap: 1120px;
+
+  /* ---------- 字体 ---------- */
+  --mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sans: "Inter", "Segoe UI", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+
+  /* ============================================================
+     旧名别名 —— 只为兼容 12-Tolerance / 47-Bearings 既有样式表。
+     新模块请直接用上面的规范名，不要再用这一组。
+     ============================================================ */
+  --primary:      var(--accent);
+  --primary-dark: var(--accent-2);
+  --text:         var(--ink);
+  --text-muted:   var(--ink-2);
+  --text-dim:     var(--ink-3);
+  --card:         var(--surface);
+  --border:       var(--line);
+  --border-soft:  var(--line-2);
+  --shadow-sm:    var(--shadow);
+  --amber:        var(--warn);
+  --amber-bg:     var(--warn-bg);
+
+  --accent-up:    var(--up);
+  --accent-up-bg: var(--up-bg);
+  --accent-down:  var(--down);
+  --accent-down-bg: var(--down-bg);
+}
+
+/* ============================================================
+   共享组件
+   ------------------------------------------------------------
+   模块页顶部「返回工具库」入口。每个模块页都必须在 .app / .wrap
+   的最前面放一个，方便用户回到 00-Main 枢纽：
+
+     <div class="back-hub-bar">
+       <a class="back-hub" href="../index.html">
+         <svg ...左箭头...></svg>返回工具库
+       </a>
+     </div>
+   ============================================================ */
+
+.back-hub-bar { margin-bottom: 14px; }
+
+.back-hub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 13px;
+  text-decoration: none;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.back-hub:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.back-hub:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.back-hub svg { width: 14px; height: 14px; flex: none; }
+
+/* 键盘焦点统一可见（鼠标点击不出现描边，避免干扰视觉） */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
