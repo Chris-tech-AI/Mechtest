@@ -33,7 +33,7 @@ var GROUPS = [
 var ITEMS = [
   /* ---------- 通用工具 ---------- */
   { name: '单位换算', en: 'Unit Converter',      group: 'general',  icon: 'convert',
-    desc: '常用工程单位与量纲互换，覆盖力、压力、长度、扭矩等。', descEn: 'Unit and dimension conversion for force, pressure, length, torque and more.', url: '' },
+    desc: '常用工程单位与量纲互换，覆盖力、压力、长度、扭矩等。', descEn: 'Unit and dimension conversion for force, pressure, length, torque and more.', url: '11-Unit/index.html' },
   { name: '公差配合', en: 'Tolerance & Fit',     group: 'general',  icon: 'tolerance',
     desc: 'GB/T 1800 极限偏差查询，孔轴配合性质与间隙量速算。',
     descEn: 'GB/T 1800 limit deviations, hole/shaft fit classes and clearance calculations.',
