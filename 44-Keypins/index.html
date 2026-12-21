@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html data-page-node-id="MTIKAQg9Peo81BNmuNztG3" lang="zh-CN"><head data-page-node-id="UrnC7xWHKB0EqFWdUBRejA">
+    <meta data-page-node-id="JmsCT6oV1q8PlgzZdBKDiJ" charset="UTF-8">
+    <meta data-page-node-id="qakDHxmSw4w2aBkqn3YiLa" name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-page-node-id="ejBYb3SfbPDA9aItFBGYKE" data-pnid-children="HcSyQpDnRDEbTHScHMHVGq">平键与键槽参数查询 · 工程参考工具库</title>
+    <meta data-page-node-id="zDkyuEB9zpcti0GULCNdJB" name="description" content="按轴径公称直径查询平键与键槽尺寸、轴毂槽三档公差（较松 / 一般 / 较紧），附完整键槽对照表。">
+    <meta data-page-node-id="bxouPUrVgfBDNcLCqsGOCq" name="theme-color" content="#1E40AF">
+    <link data-page-node-id="0dYDfWFUCXsVAFt2hyWLxC" rel="icon" type="image/svg+xml" href="favicon.svg?v=0.1">
+    <link data-page-node-id="Yh53oqnPDsHV41JA33ueOT" rel="stylesheet" href="../shared/tokens.css">
+    <link data-page-node-id="h5HveCMdFAeWVBgJAOCSWY" rel="stylesheet" href="styles.css">
+</head>
+<body data-page-node-id="fuQkkEoOj9MLtrTrEFUAVG">
+    <div data-page-node-id="UItvBhKrqCGi6Xztu5XSd7" class="app">
+        <div data-page-node-id="CH4E4nlYT2hcpA6cV9Dj4W" class="back-hub-bar">
+            <a data-page-node-id="5Vh5aEImnxSpoe2TEAWNgy" class="back-hub" href="../index.html">
+                <svg data-page-node-id="9onEWw6YSueEMxRrWHKqfE" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-page-node-id="e4GbALOb0QEHuVsouxk0uf" d="M19 12H6M10.5 6.8 5 12l5.5 5.2"></path></svg>
+                返回工具库
+            </a>
+        </div>
+
+        <header data-page-node-id="fcPwTNC83grz6G5PtTioFR" class="header">
+            <h1 data-page-node-id="pQVS1hNgwC6Zq6uv8BBRWz">平键与键槽参数查询</h1>
+            <div data-page-node-id="ltKFavgMDL4hJ2DwAfJbmH" class="subtitle">轴径 d → 键槽尺寸与轴毂槽公差 · 较松 / 一般 / 较紧三档</div>
+        </header>
+
+        <nav data-page-node-id="xNmYPatzXmfyqqLAXCtiXf" class="tab-bar" role="tablist" aria-label="查询模式">
+            <button data-page-node-id="C4dUVFCtTtlKLizCiu5Qe7" class="tab-btn active" data-tab="query" id="tabbtn-query" role="tab" aria-selected="true" aria-controls="tab-query">键槽查询</button>
+            <button data-page-node-id="QFOCmrzjuvhA5ZdP7prQ63" class="tab-btn" data-tab="table" id="tabbtn-table" role="tab" aria-selected="false" aria-controls="tab-table">键槽对照表</button>
+            <button data-page-node-id="RGh1c4eKDDRgBPkQ7WZ7My" class="tab-btn" data-tab="guide" id="tabbtn-guide" role="tab" aria-selected="false" aria-controls="tab-guide">选取原则</button>
+            <button data-page-node-id="AF8Sskanl8wz1vEq7Bewpf" class="tab-btn" data-tab="flatkey" id="tabbtn-flatkey" role="tab" aria-selected="false" aria-controls="tab-flatkey">普通平键</button>
+        </nav>
+
+        <main data-page-node-id="2Ou1FHiIbbdOGH0duuKTAr">
+            <!-- ========== 键槽查询 ========== -->
+            <section data-page-node-id="fRRVRkOjyOBBBubBZHFBZ8" id="tab-query" class="tab-panel active" role="tabpanel" aria-labelledby="tabbtn-query">
+                <div data-page-node-id="xUhH97SfAaYwQE7YlKm09Y" class="card">
+                    <div data-page-node-id="5pdeSrpKkozpMOez4j8qBn" class="card-title">输入参数</div>
+                    <div data-page-node-id="B7Eneoa5RDzSD0KPSNfA22" class="form-row">
+                        <div data-page-node-id="zazKHEnz0N4tOHBuF7XEeE" class="form-group">
+                            <label data-page-node-id="ZKDvNbjAgKZX2JbJA3IDWL" for="shaft-d">轴径公称直径 d（mm）</label>
+                            <input data-page-node-id="OvmKx4B9mAh7n62891atZp" type="number" id="shaft-d" value="30" step="0.1" min="6" max="500" inputmode="decimal" placeholder="6 ~ 500">
+                        </div>
+                        
+                    </div>
+                    <div data-page-node-id="NlGLMTvxGKAEVho7meiEQs" class="quick-row">
+                        <span data-page-node-id="CmF3ru0beSVvICof21Xr7q" class="quick-label">常用轴径:</span>
+                        <button data-page-node-id="jf2DmleGiKuwseIuYNDNlx" class="chip" data-d="8">8</button>
+                        <button data-page-node-id="5x1U6Rzpe1JCv4Ooy3eUNg" class="chip" data-d="12">12</button>
+                        <button data-page-node-id="6ARL1MZy145JtGTrz5ubg4" class="chip" data-d="20">20</button>
+                        <button data-page-node-id="VEcHzt03V8XgRn1yGpTkb0" class="chip" data-d="30">30</button>
+                        <button data-page-node-id="J9nGDHrj8In5yBMWI6M4vq" class="chip" data-d="40">40</button>
+                        <button data-page-node-id="AIQttD8CnDTn2xuBOKpdVG" class="chip" data-d="50">50</button>
+                        <button data-page-node-id="OWtot68lnfGSaO63Kf83XQ" class="chip" data-d="65">65</button>
+                        <button data-page-node-id="SyEfgW8RY7x1x3Gax2v4xh" class="chip" data-d="80">80</button>
+                        <button data-page-node-id="bJ2dDeIt8sxBVmdq9kbEc0" class="chip" data-d="100">100</button>
+                    </div>
+                </div>
+
+                <!-- 图示与三档配合：左右并排 -->
+                <div data-page-node-id="KEe5VhdGCcbRUGwbofXC1X" class="query-visual-grid">
+                <!-- 键槽剖面示意：尺寸标注随查询结果更新 -->
+                <div data-page-node-id="OnMjcru3lUJ8NVOcNLu7XX" class="card schematic-card">
+                    <div data-page-node-id="KF35KOInOQU6d9GzJvoUfr" class="card-title">键槽剖面示意</div>
+                    <div data-page-node-id="29RMxiwoVJuSrSEQzBoaQO" class="schematic-wrap">
+                        <svg data-page-node-id="etqlImAd7KhkDWlYHklbeP" class="keyway-svg" viewBox="0 0 1000 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="平键与轴毂槽剖面尺寸示意">
+                            <defs data-page-node-id="BrViIdkJzHouEWgSKbA16E">
+                                <pattern data-page-node-id="KE08DHcQjpPIaQwO1DQ4eE" id="khHubHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                                    <line data-page-node-id="6SFCidGIPFBjO3jd4Yh15G" x1="0" y1="0" x2="0" y2="12" stroke="#D8E3F4" stroke-width="1.2"></line>
+                                </pattern>
+                                <pattern data-page-node-id="00UcVvy4v9l0SJtpxcqTdn" id="khShaftHatch" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                                    <line data-page-node-id="wYFvccbF7feCDjmJA2ys1Y" x1="0" y1="0" x2="0" y2="11" stroke="#A9C2E6" stroke-width="1.3"></line>
+                                </pattern>
+                                <marker data-page-node-id="MyhcbNMBaqcjmnnPpoF5bG" id="khDimArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                                    <path data-page-node-id="xLEsY5ggkERhxQG2PuYPKq" d="M0,0 L10,5 L0,10 z" fill="#475569"></path>
+                                </marker>
+                                <marker data-page-node-id="krMz8x9ysgHS9j8XQHB2KL" id="khLeaderArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                                    <path data-page-node-id="Og9rVGAYepoRpkDNH6rLxO" d="M0,0 L10,5 L0,10 z" fill="#64748B"></path>
+                                </marker>
+                            </defs>
+
+                            <rect data-page-node-id="jnqttf2PRy5BZyEDJmHvkt" x="70" y="90" width="860" height="590" rx="16" fill="#F8FAFE" stroke="#D3DFEF" stroke-width="1.5"></rect>
+                            <rect data-page-node-id="NM3NEGu6lGce9d3bH0OFj4" x="70" y="90" width="860" height="590" rx="16" fill="url(#khHubHatch)"></rect>
+                            <rect data-page-node-id="BJHDFAWdIgz2Z9csh4esKp" x="355" y="125" width="150" height="85" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2"></rect>
+                            <circle data-page-node-id="K3Qx9qNqrEKhG4ROKZn7er" cx="430" cy="385" r="205" fill="#D9E5F6" stroke="#1E40AF" stroke-width="2.5"></circle>
+                            <circle data-page-node-id="kuWamkHtwvytHlyjhmJETK" cx="430" cy="385" r="205" fill="url(#khShaftHatch)"></circle>
+                            <rect data-page-node-id="Nc0d7ystGL8uh6iX4BUrS5" x="355" y="145" width="150" height="105" fill="#1E40AF" stroke="#152C77" stroke-width="2"></rect>
+                            <text data-page-node-id="vSjX3GzvUMnDubjkXeH5n1" x="430" y="215" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600" font-family="Inter, 'Segoe UI', 'Microsoft YaHei', sans-serif">键</text>
+                            <path data-page-node-id="yuCH7ukHSFo7TvB4E2YIqY" d="M 355 194.2 A 205 205 0 0 1 505 194.2" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="7 5"></path>
+                            <line data-page-node-id="G0c2b8L5F27n6T9L20MadR" x1="430" y1="180" x2="505" y2="180" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 4"></line>
+
+                            <text data-page-node-id="Oyl1hvG9AhwgfM0rDQpQq4" x="330" y="500" text-anchor="middle" fill="#1E40AF" font-size="19" font-weight="700" font-family="Inter, 'Segoe UI', 'Microsoft YaHei', sans-serif">轴</text>
+                            <!-- b -->
+                            <line data-page-node-id="LQxlYMN87BsMn9frrLXbG7" x1="355" y1="125" x2="355" y2="48" stroke="#64748B" stroke-width="1"></line>
+                            <line data-page-node-id="5p3NYSdMLkKfy7lKxocAIj" x1="505" y1="125" x2="505" y2="48" stroke="#64748B" stroke-width="1"></line>
+                            <line data-page-node-id="rGCjIviHUrzGwvfaZbENzk" x1="355" y1="60" x2="505" y2="60" stroke="#475569" stroke-width="1.5" marker-start="url(#khDimArrow)" marker-end="url(#khDimArrow)"></line>
+                            <rect data-page-node-id="wRw6KDaBCAHvx8lHmve7uK" x="406" y="34" width="48" height="22" fill="#FFFFFF"></rect>
+                            <text data-page-node-id="cI5ycBPuFkItzZg9BZNEpQ" id="sv-b" x="430" y="52" text-anchor="middle" fill="#0D1526" font-size="18" font-weight="600" font-family="Inter, 'Segoe UI', sans-serif">b</text>
+
+                            <!-- h -->
+                            <line data-page-node-id="oqt45lXbg7Jp0kjTvej5EP" x1="355" y1="145" x2="288" y2="145" stroke="#64748B" stroke-width="1"></line>
+                            <line data-page-node-id="PPVBPJQrkEkDAwDYlKZg9U" x1="355" y1="250" x2="288" y2="250" stroke="#64748B" stroke-width="1"></line>
+                            <line data-page-node-id="YHFJva9NE7FPsPSX37YO5c" x1="305" y1="145" x2="305" y2="250" stroke="#475569" stroke-width="1.5" marker-start="url(#khDimArrow)" marker-end="url(#khDimArrow)"></line>
+                            <rect data-page-node-id="XE5u3BfAuprp5kexkRdTQ3" x="268" y="186" width="48" height="24" fill="#FFFFFF"></rect>
+                            <text data-page-node-id="71YxENaIUb0WLrpRRUHBn1" id="sv-h" x="292" y="205" text-anchor="middle" fill="#0D1526" font-size="18" font-weight="600" font-family="Inter, 'Segoe UI', sans-serif">h</text>
+
+                            <!-- t₁ / t -->
+                            <line data-page-node-id="yxBoljRGaT3uA7nqOYRytW" x1="505" y1="125" x2="562" y2="125" stroke="#64748B" stroke-width="1"></line>
+                            <line data-page-node-id="nhk3eUMapxPzTknqxzfpUN" x1="505" y1="180" x2="562" y2="180" stroke="#64748B" stroke-width="1"></line>
+                            <line data-page-node-id="6UzqZYr7iH8XRhvP4bBzjr" x1="505" y1="250" x2="562" y2="250" stroke="#64748B" stroke-width="1"></line>
+                            <line data-page-node-id="hk93HZ59GAScvpVH3JDhLX" x1="545" y1="125" x2="545" y2="180" stroke="#475569" stroke-width="1.5" marker-start="url(#khDimArrow)" marker-end="url(#khDimArrow)"></line>
+                            <line data-page-node-id="bnQBtloQEEATy3qYbOdqrY" x1="545" y1="180" x2="545" y2="250" stroke="#475569" stroke-width="1.5" marker-start="url(#khDimArrow)" marker-end="url(#khDimArrow)"></line>
+                            <rect data-page-node-id="3hQ8qhrCyEkSguxAyPvvX1" x="532" y="140" width="68" height="24" fill="#FFFFFF"></rect>
+                            <text data-page-node-id="kLoDu0CgiJBo09jiQLWwyh" id="sv-t1" x="566" y="159" text-anchor="middle" fill="#0D1526" font-size="17" font-weight="600" font-family="Inter, 'Segoe UI', sans-serif">t₁</text>
+                            <rect data-page-node-id="lJy1URUR6KTKQVqSBBejoh" x="544" y="207" width="44" height="24" fill="#FFFFFF"></rect>
+                            <text data-page-node-id="caKYICrMGBdMzfW4Y7xTTo" id="sv-t" x="566" y="226" text-anchor="middle" fill="#0D1526" font-size="18" font-weight="600" font-family="Inter, 'Segoe UI', sans-serif">t</text>
+
+                            <!-- r -->
+                            <line data-page-node-id="DGxiSswZUWB5nRaP6EofRj" x1="355" y1="250" x2="310" y2="288" stroke="#64748B" stroke-width="1.2" marker-start="url(#khLeaderArrow)"></line>
+                            <text data-page-node-id="giXneKENxr2vuqKGbzIUs0" x="292" y="302" text-anchor="middle" fill="#0D1526" font-size="18" font-weight="600" font-family="Inter, 'Segoe UI', sans-serif">r</text>
+
+                            <!-- d -->
+                            <line data-page-node-id="uo28ZSKmGAHkgSghsQ5tUS" x1="225" y1="385" x2="225" y2="646" stroke="#64748B" stroke-width="1"></line>
+                            <line data-page-node-id="upr65qY7iwSf7EM2UenCqc" x1="635" y1="385" x2="635" y2="646" stroke="#64748B" stroke-width="1"></line>
+                            <line data-page-node-id="O39uVGazgSRmacAAO8abN7" x1="225" y1="628" x2="635" y2="628" stroke="#475569" stroke-width="1.5" marker-start="url(#khDimArrow)" marker-end="url(#khDimArrow)"></line>
+                            <rect data-page-node-id="Yu5QtvECxIpkFC7DUmEL6I" x="402" y="600" width="56" height="24" fill="#FFFFFF"></rect>
+                            <text data-page-node-id="gV2OhCowLzhaYA900FLsFK" id="sv-d" x="430" y="620" text-anchor="middle" fill="#0D1526" font-size="18" font-weight="600" font-family="Inter, 'Segoe UI', sans-serif">d</text>
+
+                            <!-- d−t / d+t₁ -->
+                            <line data-page-node-id="EyO26aYBkshUZZKjyx0TO9" x1="505" y1="250" x2="700" y2="250" stroke="#64748B" stroke-width="1"></line>
+                            <line data-page-node-id="wn1l8j58hudElAivPpzbyp" x1="430" y1="590" x2="700" y2="590" stroke="#64748B" stroke-width="1"></line>
+                            <line data-page-node-id="jtLr2z1tEpYXQAmkzxS1H3" x1="680" y1="250" x2="680" y2="590" stroke="#475569" stroke-width="1.5" marker-start="url(#khDimArrow)" marker-end="url(#khDimArrow)"></line>
+                            <rect data-page-node-id="eKlXDmrb8CzxXlnpjQBSB4" x="636" y="408" width="88" height="24" fill="#FFFFFF"></rect>
+                            <text data-page-node-id="hpcDuC1uoTixCSMOaoXuMK" id="sv-dmt" x="680" y="426" text-anchor="middle" fill="#0D1526" font-size="17" font-weight="600" font-family="Inter, 'Segoe UI', sans-serif">(d−t)</text>
+
+                            <line data-page-node-id="WAABxXiTSpv2GpElxtjHqB" x1="505" y1="125" x2="790" y2="125" stroke="#64748B" stroke-width="1"></line>
+                            <line data-page-node-id="RpYuClvMWd6AlXfoDUuRNa" x1="430" y1="590" x2="790" y2="590" stroke="#64748B" stroke-width="1"></line>
+                            <line data-page-node-id="efHGgdjOCsAX2ITyQ8szDK" x1="770" y1="125" x2="770" y2="590" stroke="#475569" stroke-width="1.5" marker-start="url(#khDimArrow)" marker-end="url(#khDimArrow)"></line>
+                            <rect data-page-node-id="8hk4aGqCZSEO7W1uPCux3L" x="716" y="340" width="108" height="24" fill="#FFFFFF"></rect>
+                            <text data-page-node-id="vHwZd5EvHzK4aBV3F9LzJX" id="sv-dpt1" x="770" y="358" text-anchor="middle" fill="#0D1526" font-size="17" font-weight="600" font-family="Inter, 'Segoe UI', sans-serif">(d+t₁)</text>
+                        </svg>
+                    </div>
+                    
+                </div>
+
+                <div data-page-node-id="7lS3mscpnf0x4CB2S3Wk17" id="query-result" class="result-card" style="display:none"></div>
+                </div><!-- /query-visual-grid -->
+
+                <div data-page-node-id="me9jkWBmLeDp80nKFjGeQj" id="query-error" class="error-banner" style="display:none"></div>
+                <div data-page-node-id="nGBNNAMaoCn4UmGJgxzVyb" id="query-empty" class="empty-hint">
+                    <div data-page-node-id="6FrxPBHs7zYCwxYAhAQVff" class="empty-icon">⚙️</div>
+                    <div data-page-node-id="aAkB13JdPfCcj1KOPHah0a">输入轴径公称直径，查询键槽尺寸与轴毂槽公差</div>
+                </div>
+
+                <!-- 键槽强度计算：后续补充 -->
+                <div data-page-node-id="Pzh9x5h0fHBDOJ6LjKfOOB" class="card placeholder-card">
+                    <div data-page-node-id="GPT5Llmr23k2i6mIAf6PBP" class="card-title">键槽强度计算</div>
+                    <div data-page-node-id="nkCQPmdaRTwdxLQsCAhBH3" class="placeholder-body">
+                        <div data-page-node-id="8vnhGFBzmrYCeCbUEMxrVg" class="placeholder-mark">待补充</div>
+                        <div data-page-node-id="l1FiGpF9lAVe1yXSm9p0DS" class="placeholder-hint">该模块预留，后续接入挤压强度 / 剪切强度校核</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== 键槽对照表 ========== -->
+            <section data-page-node-id="hZ9Fjcpjm67O0UqEpvv6Dg" id="tab-table" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-table">
+                <div data-page-node-id="6ouV2sGo8AL40yP5FayFHN" class="card">
+                    <div data-page-node-id="MWJYGJrDRUCxsK9i0OcPFK" class="card-title">平键和键槽尺寸与公差对照表</div>
+                    <div data-page-node-id="aZ24REFqrqZnlbRFbCh9vp" class="table-tip">点击任意一行，可直接跳转到「键槽查询」并带入该轴径区间。公差按「上偏差在上、下偏差在下」显示。</div>
+                    <div data-page-node-id="42X9alnq8wPnnmehXKrcpJ" class="table-wrap">
+                        <table data-page-node-id="xeArhrcpHIJT8bmKA1Sl2L" class="data-table key-table" id="key-table">
+                            <thead data-page-node-id="6Ftawo4apYmEP1ODnQV8pI">
+                                <tr>
+                                    <th>轴径</th>
+                                    <th colspan="2">键</th>
+                                    <th colspan="11">键槽</th>
+                                </tr>
+                                <tr>
+                                    <th rowspan="3">公称直径 d</th>
+                                    <th>宽度</th>
+                                    <th>高度</th>
+                                    <th colspan="5">宽度偏差</th>
+                                    <th colspan="4">深度</th>
+                                    <th colspan="2" rowspan="2">半径 r</th>
+                                </tr>
+                                <tr>
+                                    <th rowspan="2">b</th>
+                                    <th rowspan="2">h</th>
+                                    <th colspan="2">较松</th>
+                                    <th colspan="2">一般</th>
+                                    <th>较紧</th>
+                                    <th colspan="2">轴 t</th>
+                                    <th colspan="2">毂 t1</th>
+                                </tr>
+                                <tr>
+                                    <th>轴 H9</th>
+                                    <th>毂 D10</th>
+                                    <th>轴 N8</th>
+                                    <th>毂 JS9</th>
+                                    <th>轴毂 P9</th>
+                                    <th>公称</th>
+                                    <th>偏差</th>
+                                    <th>公称</th>
+                                    <th>偏差</th>
+                                    <th>最大</th>
+                                    <th>最小</th>
+                                </tr>
+                            </thead>
+                            <tbody data-page-node-id="Dz0jVek6zx67zWBQc3dGUc" id="key-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div data-page-node-id="pv5ZcVGPD9hhnqis1XJ8e1" class="card note-card">
+                    <div data-page-node-id="c6HxCJ9ENZfGsuKwuuyPW3" class="card-title">数据说明</div>
+                    <ul data-page-node-id="qGsfQ29baLn43OGOTVHEeV" class="note-list">
+                        <li data-page-node-id="9Q6aPRPAaFnhjzWJyeHEHp">数据来源：<code data-page-node-id="casKSI5oqwnyJNN62are4H" data-pnid-children="GzuMgDUPlCydSheNBidtgp">键槽设计查询.xlsx</code> / 工作表「平键和键槽」，共 26 档，d = 6 ~ 500 mm。表内数值按源表原样录入。</li>
+                        <li data-page-node-id="7jgs1oOianuwL0Xm3YT6ub">公差原文为「下偏差 / 上偏差」，本页统一改为上偏差在上、下偏差在下的堆叠形式展示；「±」为对称偏差，同样拆分为上、下两行。</li>
+                        <li data-page-node-id="Hh0eYjYJDVpqHR3fafS8BH">源表两处写法提示：＞380~500 档的毂 JS9 写作 <code data-page-node-id="0SCd956kBqXH2vxd9R6CoP" data-pnid-children="cJabpW2Nd2clnq3abqw5kg">±0.0135</code>；＞230~380 档的轴毂 P9 写作 <code data-page-node-id="D7DwT0Z2s7UXvOI2tIgj60" data-pnid-children="vSdkA7Qz4ODxXwhveP25Kk">-0.106 / 0.032</code>（上偏差未带负号）。本页未作修正，关键设计请核对现行标准。</li>
+                        <li data-page-node-id="lYEfHdHMYES5YAccWciHTw">源表半径 r 列标题为「最大 / 最小」，数值按递增排列；查询页以区间形式展示，对照表保留原表头。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========== 选取原则 ========== -->
+            <section data-page-node-id="6gUDyzkPfF3T6E6QN0K6MU" id="tab-guide" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-guide">
+                <div data-page-node-id="687xplbIaFPFTCEaKn4q7A" class="card">
+                    <div data-page-node-id="GVJ5C1XGx5B53OaMtmbnFG" class="card-title">三步定档：先判工况，再选松紧</div>
+                    <div data-page-node-id="fren3vamtkUzvuc4qWa9FP" class="flow-list">
+                        <div data-page-node-id="Qks9bI1GBO2JwOQgRS3jTi" class="flow-row">
+                            <div data-page-node-id="iTGyR7zOOeq8H1fDH70M90" class="flow-q"><span data-page-node-id="BMAUWiy2Jz6mTR0DLIKYRk" class="flow-no">1</span>轮毂需要沿轴作轴向移动吗？</div>
+                            <div data-page-node-id="F69DxpmvIne7ryRLd8GEYF" class="flow-yes">是 → 动联接</div>
+                            <div data-page-node-id="lPk0r1CQgoOLmt8CrXTcbz" class="flow-res res-loose">较松 · 轴 H9 / 毂 D10</div>
+                        </div>
+                        <div data-page-node-id="Qt3wJZRSreF01p00bz4J1X" class="flow-row">
+                            <div data-page-node-id="WiwX16fEfqpaDSkDjfGvMU" class="flow-q"><span data-page-node-id="MAyFUEcZ9XHaEWAiBFWLyR" class="flow-no">2</span>存在冲击、频繁正反转，或要求消除回程间隙吗？</div>
+                            <div data-page-node-id="yVYzBPORGJOOVMIBHnWGIv" class="flow-yes">是 → 重载静联接</div>
+                            <div data-page-node-id="mfTdlxUnhzFLQNrFJDFsNk" class="flow-res res-tight">较紧 · 轴 P9 / 毂 P9</div>
+                        </div>
+                        <div data-page-node-id="YK6TGIRvQLdiPh8H7a0798" class="flow-row">
+                            <div data-page-node-id="0cST9lZOzPqJjMTiBq83WN" class="flow-q"><span data-page-node-id="Pj0TzMVwCgikrUy3ECy8PA" class="flow-no">3</span>以上都不是（绝大多数常规传动）</div>
+                            <div data-page-node-id="sWPBCyFYFBsuEWuuG5JtgH" class="flow-yes">静联接 · 默认</div>
+                            <div data-page-node-id="HBOPbYlJmOZGkwsJ5rQnSy" class="flow-res res-normal">一般 · 轴 N9 / 毂 JS9</div>
+                        </div>
+                    </div>
+                    <div data-page-node-id="IkcJEfQAUBCBYxkaUCXchL" class="flow-foot">判断顺序不能颠倒：先排除轴向滑动，再按载荷性质定松紧。轴径只决定 b × h 与槽深，不决定配合。</div>
+                </div>
+
+                <div data-page-node-id="MGGzzE0RBBRS5AkIYZTJf7" class="guide-grid">
+                    <article data-page-node-id="vlkLbXJl89WvjX2Ifrk9V6" class="guide-card" data-guide="loose">
+                        <div data-page-node-id="LZbg7DjDNaJNkK9ip115Pb" class="guide-head"><h3 data-page-node-id="37hKTChSJo7zSfTNB4b1EI">较松联结</h3><span data-page-node-id="HLZkEBnzGVytqtrDsFwiST" class="guide-code">轴 H9 / 毂 D10</span></div>
+                        <div data-page-node-id="MCRCCn1DoxxYIwBJqvstGr" class="guide-block"><span data-page-node-id="0r4exQhuD3CopyjYZZRIRO" class="guide-k">适用</span><p data-page-node-id="UnbXMQ62ADOCKVhfsjYm29">轮毂需沿轴滑移的导向平键；也想频繁拆装、对定位精度要求不高的轻载场合。</p></div>
+                        <div data-page-node-id="ygnzI7aCGOAUDEcaadDcd6" class="guide-block"><span data-page-node-id="HPsySDVAkyMTEJons6eDdT" class="guide-k">理由</span><p data-page-node-id="HOOdAGjKFeXaqzLLF48qkB">键侧与毂槽之间保留必要间隙，键才能顺畅导向；代价是侧隙明显、重复定位精度较低。</p></div>
+                        <div data-page-node-id="tHrH3hNtv0QCeaNpggHjfy" class="guide-block"><span data-page-node-id="lM3YnWsUXFY75oUbAUaFWz" class="guide-k">装配</span><p data-page-node-id="0JnsXqPktYqTdCQRouqBlX">手推或软锤轻敲即可。滑动面要润滑，主要失效形式是磨损。</p></div>
+                        <div data-page-node-id="zIYWfLeJ7ftodbiq80ZRa1" class="guide-warn">短行程用导向平键（键固定在轴上）；长行程改用滑键（键固定在轮毂上随毂移动）。</div>
+                    </article>
+
+                    <article data-page-node-id="MgG1AEbpIaVgqH58KDOGdE" class="guide-card" data-guide="normal">
+                        <div data-page-node-id="wcVg9Fmvue6fISaJrTd3N7" class="guide-head"><h3 data-page-node-id="F7FlIhrFvpUOk00laVwCiK">一般联结</h3><span data-page-node-id="2BG2FlHK2NTIeFp0vYhROJ" class="guide-code">轴 N9 / 毂 JS9</span></div>
+                        <div data-page-node-id="dtU5N2rgDfqnaF0nxUiEFp" class="guide-block"><span data-page-node-id="DPDXGbSCRk3OOVG9YwqGCW" class="guide-k">适用</span><p data-page-node-id="ddxjpGnz4nJDtEj9u36yen">齿轮、带轮、联轴器与轴的常规静联接——载荷平稳、无需消除回程间隙时，这是默认选项。</p></div>
+                        <div data-page-node-id="cutL1EDIEuZ9WydHTGk8WZ" class="guide-block"><span data-page-node-id="FWaAyxmuhcPYWdwfyGeG7k" class="guide-k">理由</span><p data-page-node-id="CUUBfSCn6hJilDkJnopoer">在定心精度与装拆便利之间最均衡，键侧几乎无晃动，装配后不需额外工艺措施。</p></div>
+                        <div data-page-node-id="ToRKOxM9EKZdEk5TYrfzGr" class="guide-block"><span data-page-node-id="WkCxHL0mkNEYgngYITKwRM" class="guide-k">装配</span><p data-page-node-id="1Xfg7GcwmnKt2kVUg4wuA7">键可用手或软锤轻轻推入；拆卸也相对容易。</p></div>
+                        <div data-page-node-id="Fe5Gi2sYYxv54lftZBuAZx" class="guide-warn">若同一部位需要频繁拆装，可放宽到较松联结，不必硬守默认档。</div>
+                    </article>
+
+                    <article data-page-node-id="T9XS841O6co0kOUMLss5L1" class="guide-card" data-guide="tight">
+                        <div data-page-node-id="IyUQTSt3fAuvbXGWOCHcSd" class="guide-head"><h3 data-page-node-id="zrIuKJsB1Ssqhyy6RkaxBP">较紧联结</h3><span data-page-node-id="0OpC4IVvZJB1UjSLmlc9GT" class="guide-code">轴 P9 / 毂 P9</span></div>
+                        <div data-page-node-id="tNxjqFDRoPj85XjZq2OzrG" class="guide-block"><span data-page-node-id="WBuGX05TsmCKFHyHLkkH6L" class="guide-k">适用</span><p data-page-node-id="fHKOpPNCaEAzFIT1qfB0aP">重载、冲击、频繁正反转，以及必须消除回程间隙的场合，如工程机械、轧机传动。</p></div>
+                        <div data-page-node-id="pNPFsXxhXLQSRdOurseWHW" class="guide-block"><span data-page-node-id="v5QKP6b8LWJaXNJ2J9cKcU" class="guide-k">理由</span><p data-page-node-id="27uCDG65CcQDDHNwY5QiiH">键与轴槽、毂槽两侧均形成过盈，抗松脱能力最强，能可靠传递双向扭矩。</p></div>
+                        <div data-page-node-id="LWu94d2vcmAxt7szXEEG2a" class="guide-block"><span data-page-node-id="nbBBT249wFnI4knBE0ctDU" class="guide-k">装配</span><p data-page-node-id="RQZ0HaP36zmg1fVLp1swjN">通常需压力机压装，大规格可能要热装；拆卸困难，不具备轴向滑动能力。</p></div>
+                        <div data-page-node-id="JG91rQ1icH98DuagvGAIDV" class="guide-warn">薄壁轮毂、铸铁件要先评估装配应力；高温工况需计入热膨胀造成的过盈增量。</div>
+                    </article>
+                </div>
+
+                <div data-page-node-id="MOYPmwaFhkycGXnl6od09B" class="card">
+                    <div data-page-node-id="Qqy6LaBnFUoDdzvCqgpxWT" class="card-title">注意事项</div>
+                    <ul data-page-node-id="gMQvngZzs9qRo9qV7HmG1o" class="check-list">
+                        <li data-page-node-id="cT3wqkCpEIFSChJsgP4Kkc"><strong data-page-node-id="E9ZJou6AuqCfTgMYbcHhz8">先定尺寸，再定配合。先确认</strong>轴径 d 哪一档，b × h、槽深 t / t₁、圆角 r 就随之确定；配合只解决松紧。键长 L 一般比轮毂短 5 ~ 10 mm 并取标准长度系列，最后按扭矩做挤压（动联接还要看磨损）校核，不能只凭轴径选档。</li>
+                        <li data-page-node-id="EUdCVvGzJAtr9Dt6DLR9TV"><strong data-page-node-id="68UNvNpq0tQmCIUfQlBQmr">键本身的公差：</strong>键宽 b 为 h9，键高 h 矩形键按 h11、键长 L 按 h14；轴槽长度公差取 H14。</li>
+                        <li data-page-node-id="AKBTgyhZ2aVFnNCJ8EHyDA" style="font-weight:400"><strong data-page-node-id="Bp0sehJC49gCTzr04Z5PH2">深度标注：​</strong>图纸上常用组合尺寸 d − t与 d + t₁ 标注槽深；d − t 的偏差必须取负号（t 为 +0.2 时写成 0 / −0.2）。</li>
+                        <li data-page-node-id="Cl0Knvg2vnfsRkHDgCHn4G"><strong data-page-node-id="kXaVSk8KGpYhQBxrqN59NG">对称度与圆角。</strong>轴槽、毂槽对轴线的对称度一般按 7 ~ 9 级选取，公称尺寸取键宽 b。</li>
+                        <li data-page-node-id="yl50R89ALWwQjNVzaxsi6z"><strong data-page-node-id="1fwyNCSeJmzmmrkoP7wOFA">强度不够先换方案，别一味加长。</strong>单键承载能力不足时可改用双键（相隔 180°）或花键；键过长会放大直线度误差、使载荷沿长度分布不均，键长超过 500 mm 时应控制在 10 倍键宽以内。</li>
+                        <li data-page-node-id="gXvBQ1NGvCGoAdXe2UCuwL"><strong data-page-node-id="OZHnapHDuHE62qzcXhyRmX">工艺性:</strong>较松与一般联结用铣削即可稳定达到；P9 对加工精度要求更高，批量生产建议用成型刀具或拉削保证一致性。</li>
+                    </ul>
+                </div>
+
+                
+            </section>
+
+            <!-- ========== 普通平键 ========== -->
+            <section data-page-node-id="D0jPlrYAu1QlfO7zImfbH1" id="tab-flatkey" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-flatkey">
+                <div data-page-node-id="7vgojrNehsLGSUsHghAFoN" class="card">
+                    <div data-page-node-id="hjRUzfsCoaHVXVfjIEbwbI" class="card-title">普通平键的三种型式</div>
+                    <div data-page-node-id="lYZ6iUwxlhYAJQZjA9m0jd" class="flatkey-tip">
+                        <div data-page-node-id="KkXHgFLlZFmEskXjzw6Xw1">按端部形状分为 A、B、C 三种：</div>
+                        <div data-page-node-id="duE6yV7jxGYOmGkhPqkvEX"><strong data-page-node-id="z1ezDhWs5iwfmQ22fk2aSN">A 型</strong>两端为圆头，轴上键槽用指状铣刀加工，键在槽中定位好、应用最广。</div>
+                        <div data-page-node-id="fX01byzTCo6EassadLCSHL"><strong data-page-node-id="D6MAZRCuAwzsNTSbGArr2i">B 型</strong>两端为方头，轴槽多用盘铣刀加工，生产率高，适合批量。</div>
+                        <div data-page-node-id="CV8RR4ZP8FaP6yONcTRLLD"><strong data-page-node-id="qF9WZAd3mh1ZXSparEMV1Y">C 型</strong>一端圆头一端方头，兼顾轴端或阶梯轴处的加工与装配。</div>
+                        
+                    </div>
+                    <div data-page-node-id="rUfqp6CcxTsYl6dwQ8PdDA" class="flatkey-wrap">
+                        <img data-page-node-id="Moj1Eaesvm2icZcrNDx8w8" src="flatkey-types.svg" alt="普通平键 A 型、B 型、C 型三种型式示意" class="flatkey-img">
+                    </div>
+                </div>
+
+                <div data-page-node-id="2ug41BMV4wmJDdrQ2MjxCP" class="flatkey-series-grid">
+                    <div data-page-node-id="MwyBukRfh89Ej0MJZVkrFP" class="card">
+                        <div data-page-node-id="0O1mnZYOwiTYCx2NCqCSpC" class="card-title">键长 L 系列 <span data-page-node-id="aor2bj52G5n4gGTqLE8gof" class="series-code">h14</span></div>
+                        <div data-page-node-id="O7gYA47fY5dhY7BL65Z35x" class="flatkey-tip">普通平键的标准长度取值。键长通常略短于轮毂长度（约短 5 ~ 10 mm），并向上取系列值；长度公差带为 h14。</div>
+                        <div data-page-node-id="rfUWjEAotibE5iyVyapJs6" class="series-list">
+                            <span data-page-node-id="YpfiTtF5c3LlnonBszTH7r" class="series-item">6</span><span data-page-node-id="5rG3YfYlFZSi4sj4ys40xP" class="series-item">8</span><span data-page-node-id="MbmXNZBZZVAjWbqWglHPRP" class="series-item">10</span><span data-page-node-id="58aLwBtKxZp2k6zZEorsNs" class="series-item">12</span><span data-page-node-id="VNbQCVQilZcc4rmWpEc81f" class="series-item">14</span><span data-page-node-id="740t7xMUVlK4ya81OxMQ5P" class="series-item">16</span><span data-page-node-id="KlA6PMx0UgtSLM5vQH5FQa" class="series-item">18</span><span data-page-node-id="WCBdiBA3qSHYflQEfDzVW2" class="series-item">20</span><span data-page-node-id="hGzjCLv6nDFEBbxFJF6pOq" class="series-item">22</span><span data-page-node-id="1CTP6EpZsCE0HLJMFYXvjH" class="series-item">25</span><span data-page-node-id="AFwOkgKNMEhVwY4IWDnGH7" class="series-item">28</span><span data-page-node-id="WB5KTKUSmHWihpFOyC6TMW" class="series-item">32</span><span data-page-node-id="3RU6flflvjDZvkCgJGQpMg" class="series-item">36</span><span data-page-node-id="EyBqKqwC7EouTuJvhes8VM" class="series-item">40</span><span data-page-node-id="4FbahnzErZQZGYj7FpiQ3A" class="series-item">45</span><span data-page-node-id="yhQCTw9T9HeLU5QcIhFp7Z" class="series-item">50</span><span data-page-node-id="HaAFIoISHOaUsQe6BwS67n" class="series-item">56</span><span data-page-node-id="vzPC0N3AptorfBOLE3KVMr" class="series-item">63</span><span data-page-node-id="I9TElYHbXf8uqc2TJhSC0R" class="series-item">70</span><span data-page-node-id="E27EQY9QAOM2ESc6QPwKU6" class="series-item">80</span><span data-page-node-id="d4fGtlfe3OtwYLw4FCAPoA" class="series-item">90</span><span data-page-node-id="G2IK81DoXLNPUTz1oZmEKq" class="series-item">100</span><span data-page-node-id="5A1bDRdcqad3BrYBrLHtBi" class="series-item">110</span><span data-page-node-id="eOIfo6LBVWAbxf7PD58r3f" class="series-item">125</span><span data-page-node-id="MThytwY1pKkcROi83hHSxd" class="series-item">140</span><span data-page-node-id="O3yjOEPDDAl4jHxIyONK9Q" class="series-item">160</span><span data-page-node-id="g6KTFwCZ8I9pDS8XWHMGWo" class="series-item">180</span><span data-page-node-id="xJNwTLI1ETo0IM0eYDarss" class="series-item">200</span><span data-page-node-id="4LeL0MU23xEikYoY3buhI1" class="series-item">220</span><span data-page-node-id="yRMNK0GQFFzvYCEGx54aY6" class="series-item">250</span><span data-page-node-id="mcJgfBrP5qGAWHPVc1hgeC" class="series-item">280</span><span data-page-node-id="j44mRyIXmXgAhqBNztPEDi" class="series-item">320</span><span data-page-node-id="t4ZmU0B7bgAO4RzLTACIcr" class="series-item">360</span><span data-page-node-id="7KeaNiaDF9H1HL23FGGrSE" class="series-item">400</span><span data-page-node-id="6WY3jk5LiqrkAvdpaDhmUO" class="series-item">500</span>
+                        </div>
+                        
+                    </div>
+
+                    <div data-page-node-id="cuMlDyxuuqIQfEHOf24t9a" class="card">
+                        <div data-page-node-id="U2WhFEtWvF2ZvO1CmwBVmt" class="card-title">键宽 b 系列</div>
+                        <div data-page-node-id="aual6odZRgCd5jBXxeUwu7" class="flatkey-tip">键宽与键高由轴径 d 决定，取自本工具对照表的 b 值；键宽公差带为 h9，键高按 h11。选定 b 后即可在「键槽查询」中按轴径查得配套槽深与公差。</div>
+                        <div data-page-node-id="O1XE0dBRgg3TIYqofNuxwD" class="series-list">
+                            <span data-page-node-id="D1a2v6B7AsJ0CkxgswOnGH" class="series-item">2</span><span data-page-node-id="CbeVtUgaGKdJVBwgXFFpBA" class="series-item">3</span><span data-page-node-id="jEmKMrt4GmLt9y6ANEyGCY" class="series-item">4</span><span data-page-node-id="YtLDaFYzn6exlUlstfqc6C" class="series-item">5</span><span data-page-node-id="FLZpaAdLZ67rYDXi6vFVXS" class="series-item">6</span><span data-page-node-id="LnWIplEqweItM0ujQj8wbE" class="series-item">8</span><span data-page-node-id="0WL1hrhjzQ7rKRIB62RL6F" class="series-item">10</span><span data-page-node-id="Dn9LsuQqV1SwHlCO6YuGl4" class="series-item">12</span><span data-page-node-id="VFxtlnsnn2ZVUK8tgIDiXq" class="series-item">14</span><span data-page-node-id="9TisVXFMuYtZXnH5vJKDaW" class="series-item">16</span><span data-page-node-id="W3v9vHFd1UwAeXHSGx8r7e" class="series-item">18</span><span data-page-node-id="bb22ydSFvFvjvBg6CQlBRk" class="series-item">20</span><span data-page-node-id="cBc5Tt2mNupv5qKQDDH5yi" class="series-item">22</span><span data-page-node-id="H6vNmXxKO1IyOBqFfA9UFB" class="series-item">25</span><span data-page-node-id="wcNRngFep27re8lAENVsp7" class="series-item">28</span><span data-page-node-id="hmsAXBedZQdD4uyTPTujBY" class="series-item">32</span><span data-page-node-id="dkTjZQoihuVZBnfunLzpy6" class="series-item">36</span><span data-page-node-id="JyPpZPLfyUhcGIiFha9xxP" class="series-item">40</span><span data-page-node-id="9wcCkdCsHrEV3XewQzxTGT" class="series-item">45</span><span data-page-node-id="O2xq2VHoIqFsP3QoJHfuqq" class="series-item">50</span><span data-page-node-id="6kZstB202VOStoIvsRUHud" class="series-item">56</span><span data-page-node-id="zg6FZ3MKZBehGHt5Z6HMcC" class="series-item">63</span><span data-page-node-id="tpwjDDJkFi8ptw2jqy0R7q" class="series-item">70</span><span data-page-node-id="Xnax5GLom8i6qSZiflJqLR" class="series-item">80</span><span data-page-node-id="TNW2kodJRNQRjaVnHwIiz0" class="series-item">90</span><span data-page-node-id="qpcSUpdFLO1bVIccbzgqGn" class="series-item">100</span>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div data-page-node-id="gkpsvrbKDMOmMe8qZBiDuO" class="card">
+                    <div data-page-node-id="33KtbNzBpUn5ddTiWhjHMd" class="card-title">键的标记方法</div>
+                    <div data-page-node-id="wCTy0P3S266xEyVEAVmzjB" class="flatkey-tip">平键以「型式 + 键宽 b × 键长 L」标记。A 型为默认型式，标记时省略字母；B 型、C 型需在尺寸前冠以型式字母。键高 h 由 b 按标准确定，不写入标记。</div>
+                    <div data-page-node-id="wgOPcz9ul1uEleiiYIUenb" class="mark-grid">
+                        <div data-page-node-id="tBUyzaHIGG0mw4dAd08dgE" class="mark-card">
+                            <div data-page-node-id="wOwCBGexbGRldhwDDSAjdP" class="mark-head"><span data-page-node-id="wdV5E3MjJQ8XCTwbW90zvm" class="mark-type">A 型</span><span data-page-node-id="0nwnaLDum9EcForFGtDjGX" class="mark-name">圆头普通平键</span></div>
+                            <div data-page-node-id="piTv6BI4iBxz5HI3RBwZQF" class="mark-spec">键 b×L</div>
+                            <div data-page-node-id="uZXrvL4lDBM4jYp5L6OQbj" class="mark-example">b = 10、h = 8、L = 32 → <code data-page-node-id="1vqgYuvABxXS3QjZV6qmz2" data-pnid-children="K0SDVyx1yyiT0bZnpiDcZ0">键 10×32</code></div>
+                        </div>
+                        <div data-page-node-id="ABJSk6uv7EZ3fiZuOBxPDp" class="mark-card">
+                            <div data-page-node-id="jdt3c4mQV16XCU25BkfxFc" class="mark-head"><span data-page-node-id="tTWfyDCOkzPIbuE1sTSkMJ" class="mark-type">B 型</span><span data-page-node-id="GAO9z6Rd3EnMHchf6Hf7v3" class="mark-name">方头普通平键</span></div>
+                            <div data-page-node-id="mukmp3PG0cOH5X19zUNaZK" class="mark-spec">键 B b×L</div>
+                            <div data-page-node-id="40pSEYh9F3qjxFrXgVbkdY" class="mark-example">b = 10、h = 8、L = 32 → <code data-page-node-id="j4YlZx2LS2pBGoC4rDTbVm" data-pnid-children="3YG4vfVKC1aw0ppQgXZueA">键 B10×32</code></div>
+                        </div>
+                        <div data-page-node-id="H2ZFRAlMj7y8m1ip3sq5Hk" class="mark-card">
+                            <div data-page-node-id="IKpyjfdk1DKsdcho8SlZNz" class="mark-head"><span data-page-node-id="rYXsIxRDkAy3Bp4j5jaI2b" class="mark-type">C 型</span><span data-page-node-id="natsKcBYpwoP8Ivw96WWuP" class="mark-name">单圆头普通平键</span></div>
+                            <div data-page-node-id="DDtPo2sWIo5KOjVzgfcbHH" class="mark-spec">键 C b×L</div>
+                            <div data-page-node-id="ubBWNqhACI42Kym0ftFON3" class="mark-example">b = 10、h = 8、L = 32 → <code data-page-node-id="8bRs0HbDV6TIbxlIddA5qB" data-pnid-children="Lctv54U7JKEFbTHAcYwI2q">键 C10×32</code></div>
+                        </div>
+                    </div>
+                    <div data-page-node-id="dll7NB8Mbmt73Vb009QDEO" class="mark-note">注：标记中的「×」为尺寸乘号；示例仅演示格式，实际选用时 b、h、L 须按轴径与轮毂长度查表确定。</div>
+                </div>
+            </section>
+        </main>
+
+        <footer data-page-node-id="hwTkLtslIIITyxqgxz56KH" class="footer">
+            
+        </footer>
+    </div>
+
+    <noscript data-page-node-id="j3HbigwPTY2eUV1lGGRODu">
+        <p data-page-node-id="BYAVIuWgUxvmQmCfZFIfnl" style="text-align:center;padding:40px 20px;color:#64748b">本工具依赖 JavaScript，请在浏览器中开启后重新打开本页。</p>
+    </noscript>
+    <script data-page-node-id="pitxkvegGy0j1jDsUHTMG4" src="keypin-data.js"></script>
+    <script data-page-node-id="vJFP6nzBKFv1b00VvGhhjh" src="app.js"></script>
+
+
+</body></html>

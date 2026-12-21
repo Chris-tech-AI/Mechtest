@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720">
+  <defs>
+    <!-- 轮毂剖面线：反向斜线，浅蓝 -->
+    <pattern id="hubHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#D8E3F4" stroke-width="1.2"/>
+    </pattern>
+    <!-- 轴剖面线：正向斜线，中蓝 -->
+    <pattern id="shaftHatch" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="11" stroke="#A9C2E6" stroke-width="1.3"/>
+    </pattern>
+    <marker id="dimArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="leaderArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- 轮毂：外框 + 剖面线 -->
+  <rect x="70" y="90" width="860" height="590" rx="16" fill="#F8FAFE" stroke="#D3DFEF" stroke-width="1.5"/>
+  <rect x="70" y="90" width="860" height="590" rx="16" fill="url(#hubHatch)"/>
+
+  <!-- 毂槽：与键同宽，先挖空并描边；轴圆随后覆盖下部，使槽底自然贴合轴外圆。
+       顶边 y=125 与键顶 y=145 之间的封闭白条即键顶间隙，轮廓明确可见。 -->
+  <rect x="355" y="125" width="150" height="85" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2"/>
+
+  <!-- 轴：圆截面 + 剖面线 -->
+  <circle cx="430" cy="385" r="205" fill="#D9E5F6" stroke="#1E40AF" stroke-width="2.5"/>
+  <circle cx="430" cy="385" r="205" fill="url(#shaftHatch)"/>
+
+  <!-- 平键：顶部与毂槽底之间留出顶面间隙；键顶边与毂槽顶边框出的白条即间隙 -->
+  <rect x="355" y="145" width="150" height="105" fill="#1E40AF" stroke="#152C77" stroke-width="2"/>
+  <text x="430" y="215" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="600"
+        font-family="Inter, 'Segoe UI', 'Microsoft YaHei', sans-serif">键</text>
+
+  <!-- 轴圆被键槽遮住的上段轮廓：白色虚线补出（圆 cx=430 cy=385 r=205，与 x=355/505 交于 y≈194.2） -->
+  <path d="M 355 194.2 A 205 205 0 0 1 505 194.2" fill="none" stroke="#FFFFFF"
+        stroke-width="2" stroke-dasharray="7 5"/>
+
+  <!-- t₁ 与 t 的分界尺寸线（y=180，轴外圆顶点水平面）被键盖住的部分：仅中心线右侧用白色虚线补出 -->
+  <line x1="430" y1="180" x2="505" y2="180" stroke="#FFFFFF" stroke-width="1.5"
+        stroke-dasharray="6 4"/>
+
+  <!-- 零件标注 -->
+  <text x="330" y="500" text-anchor="middle" fill="#1E40AF" font-size="19" font-weight="700"
+        font-family="Inter, 'Segoe UI', 'Microsoft YaHei', sans-serif">轴</text>
+
+  <!-- 尺寸 b：键宽 -->
+  <line x1="355" y1="125" x2="355" y2="48" stroke="#64748B" stroke-width="1"/>
+  <line x1="505" y1="125" x2="505" y2="48" stroke="#64748B" stroke-width="1"/>
+  <line x1="355" y1="60" x2="505" y2="60" stroke="#475569" stroke-width="1.5"
+        marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+  <rect x="420" y="34" width="20" height="22" fill="#FFFFFF"/>
+  <text x="430" y="52" text-anchor="middle" fill="#0D1526" font-size="19" font-weight="600"
+        font-family="Inter, 'Segoe UI', sans-serif">b</text>
+
+  <!-- 尺寸 h：键高（键上边沿 → 键底） -->
+  <line x1="355" y1="145" x2="288" y2="145" stroke="#64748B" stroke-width="1"/>
+  <line x1="355" y1="250" x2="288" y2="250" stroke="#64748B" stroke-width="1"/>
+  <line x1="305" y1="145" x2="305" y2="250" stroke="#475569" stroke-width="1.5"
+        marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+  <rect x="286" y="186" width="20" height="24" fill="#FFFFFF"/>
+  <text x="292" y="205" text-anchor="middle" fill="#0D1526" font-size="19" font-weight="600"
+        font-family="Inter, 'Segoe UI', sans-serif">h</text>
+
+  <!-- 尺寸 t₁：毂槽深；t：轴槽深 -->
+  <line x1="505" y1="125" x2="562" y2="125" stroke="#64748B" stroke-width="1"/>
+  <line x1="505" y1="180" x2="562" y2="180" stroke="#64748B" stroke-width="1"/>
+  <line x1="505" y1="250" x2="562" y2="250" stroke="#64748B" stroke-width="1"/>
+  <line x1="545" y1="125" x2="545" y2="180" stroke="#475569" stroke-width="1.5"
+        marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+  <line x1="545" y1="180" x2="545" y2="250" stroke="#475569" stroke-width="1.5"
+        marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+  <rect x="552" y="140" width="30" height="24" fill="#FFFFFF"/>
+  <text x="566" y="159" text-anchor="middle" fill="#0D1526" font-size="19" font-weight="600"
+        font-family="Inter, 'Segoe UI', sans-serif">t₁</text>
+  <rect x="558" y="207" width="18" height="24" fill="#FFFFFF"/>
+  <text x="566" y="226" text-anchor="middle" fill="#0D1526" font-size="19" font-weight="600"
+        font-family="Inter, 'Segoe UI', sans-serif">t</text>
+
+  <!-- 槽底圆角 r -->
+  <line x1="355" y1="250" x2="310" y2="288" stroke="#64748B" stroke-width="1.2"
+        marker-start="url(#leaderArrow)"/>
+  <text x="292" y="302" text-anchor="middle" fill="#0D1526" font-size="18" font-weight="600"
+        font-family="Inter, 'Segoe UI', sans-serif">r</text>
+
+  <!-- 尺寸 d：轴径 -->
+  <line x1="225" y1="385" x2="225" y2="646" stroke="#64748B" stroke-width="1"/>
+  <line x1="635" y1="385" x2="635" y2="646" stroke="#64748B" stroke-width="1"/>
+  <line x1="225" y1="628" x2="635" y2="628" stroke="#475569" stroke-width="1.5"
+        marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+  <rect x="418" y="600" width="24" height="24" fill="#FFFFFF"/>
+  <text x="430" y="620" text-anchor="middle" fill="#0D1526" font-size="19" font-weight="600"
+        font-family="Inter, 'Segoe UI', sans-serif">d</text>
+
+  <!-- 测量尺寸 (d−t)：轴槽底 → 轴对侧外缘；孔测量尺寸 (d+t₁)：毂槽顶 → 轴对侧外缘 -->
+  <line x1="505" y1="250" x2="700" y2="250" stroke="#64748B" stroke-width="1"/>
+  <line x1="430" y1="590" x2="700" y2="590" stroke="#64748B" stroke-width="1"/>
+  <line x1="680" y1="250" x2="680" y2="590" stroke="#475569" stroke-width="1.5"
+        marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+  <rect x="638" y="408" width="84" height="24" fill="#FFFFFF"/>
+  <text x="680" y="426" text-anchor="middle" fill="#0D1526" font-size="18" font-weight="600"
+        font-family="Inter, 'Segoe UI', sans-serif">(d−t)</text>
+
+  <line x1="505" y1="125" x2="790" y2="125" stroke="#64748B" stroke-width="1"/>
+  <line x1="430" y1="590" x2="790" y2="590" stroke="#64748B" stroke-width="1"/>
+  <line x1="770" y1="125" x2="770" y2="590" stroke="#475569" stroke-width="1.5"
+        marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+  <rect x="724" y="340" width="92" height="24" fill="#FFFFFF"/>
+  <text x="770" y="358" text-anchor="middle" fill="#0D1526" font-size="18" font-weight="600"
+        font-family="Inter, 'Segoe UI', sans-serif">(d+t₁)</text>
+</svg>

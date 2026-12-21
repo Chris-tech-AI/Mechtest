@@ -69,7 +69,7 @@ var ITEMS = [
   { name: '标准件',   en: 'Standard Parts',      group: 'material', icon: 'bolt',
     desc: '螺栓、螺母、垫圈、挡圈等常用规格库与标记。', descEn: 'Bolts, nuts, washers and retaining rings - size libraries and designations.', url: '' },
   { name: '键&销',    en: 'Keys & Pins',         group: 'material', icon: 'key',
-    desc: '平键、花键与销连接的规格及强度校核。', descEn: 'Parallel keys, splines and pins - sizes and strength checks.', url: '' },
+    desc: '平键、花键与销连接的规格及强度校核。', descEn: 'Parallel keys, splines and pins - sizes and strength checks.', url: '44-Keypins/index.html' },
   { name: '螺纹',     en: 'Threads',             group: 'material', icon: 'thread',
     desc: '公制螺纹规格、旋合长度与紧固扭矩参考。', descEn: 'Metric thread sizes, engagement length and tightening torque references.', url: '' },
   { name: '弹簧',     en: 'Springs',             group: 'material', icon: 'spring',
