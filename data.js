@@ -71,7 +71,7 @@ var ITEMS = [
   { name: '键&销',    en: 'Keys & Pins',         group: 'material', icon: 'key',
     desc: '平键、花键与销连接的规格及强度校核。', descEn: 'Parallel keys, splines and pins - sizes and strength checks.', url: '44-Keypins/index.html' },
   { name: '螺纹',     en: 'Threads',             group: 'material', icon: 'thread',
-    desc: '公制螺纹规格、旋合长度与紧固扭矩参考。', descEn: 'Metric thread sizes, engagement length and tightening torque references.', url: '' },
+    desc: '公制螺纹规格、旋合长度与紧固扭矩参考。', descEn: 'Metric thread sizes, engagement length and tightening torque references.', url: '45-Threads/index.html' },
   { name: '弹簧',     en: 'Springs',             group: 'material', icon: 'spring',
     desc: '圆柱螺旋压缩 / 拉伸弹簧的设计与校核。', descEn: 'Cylindrical helical compression / extension spring design and checks.', url: '' },
   { name: '轴承',     en: 'Bearings',            group: 'material', icon: 'bearing',
