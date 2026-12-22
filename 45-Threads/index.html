@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>螺纹规格速查 · 工程参考工具库</title>
+    <meta name="description" content="普通螺纹、管螺纹、梯形螺纹基本尺寸速查：公称直径、螺距系列、中径、小径、大径与牙型参数。">
+    <meta name="theme-color" content="#1E40AF">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="../shared/tokens.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+    <div class="back-hub-bar">
+        <a class="back-hub" href="../index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M10.5 6.8 5 12l5.5 5.2"/></svg>
+            返回工具库
+        </a>
+    </div>
+
+    <header class="header">
+        <h1>螺纹规格速查</h1>
+        <div class="subtitle">普通螺纹 · 管螺纹 · 梯形螺纹 — 基本尺寸与牙型参数</div>
+    </header>
+
+    <nav class="tab-bar" role="tablist" aria-label="螺纹类别">
+        <button class="tab-btn active" id="tabbtn-metric" data-tab="metric" role="tab" aria-selected="true" aria-controls="tab-metric">普通螺纹</button>
+        <button class="tab-btn" id="tabbtn-pipe" data-tab="pipe" role="tab" aria-selected="false" aria-controls="tab-pipe">管螺纹</button>
+        <button class="tab-btn" id="tabbtn-trap" data-tab="trap" role="tab" aria-selected="false" aria-controls="tab-trap">梯形螺纹</button>
+    </nav>
+
+    <main>
+        <!-- 普通螺纹 -->
+        <section id="tab-metric" class="tab-panel active" role="tabpanel" aria-labelledby="tabbtn-metric">
+            <div class="toolbar card">
+                <div class="toolbar-row">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" id="metric-search" placeholder="精确匹配直径 / 螺距 / 标记，如 20、1.5、M20" autocomplete="off">
+                    </div>
+                    <div class="toolbar-profile" id="metric-profile" aria-label="普通螺纹牙型简图"></div>
+                </div>
+                <div class="filter-row">
+                    <span class="filter-label">直径系列</span>
+                    <button class="chip active" data-metric-series="all">全部</button>
+                    <button class="chip" data-metric-series="第一系列">第一系列</button>
+                    <button class="chip" data-metric-series="第二系列">第二系列</button>
+                    <button class="chip" data-metric-series="第三系列">第三系列</button>
+                    <span class="divider"></span>
+                    <span class="legend"><i class="dot dot-green"></i>粗牙（优先）</span>
+                    <span class="legend"><i class="dot dot-amber"></i>尽量避免选用</span>
+                </div>
+            </div>
+            <div id="metric-blocks"></div>
+        </section>
+
+        <!-- 管螺纹 -->
+        <section id="tab-pipe" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-pipe">
+            <div class="toolbar card">
+                <div class="toolbar-row">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" id="pipe-search" placeholder="搜索尺寸代号或数值，如 1/2、28、0.907" autocomplete="off">
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <span class="filter-label">快速定位</span>
+                    <button class="chip" data-pipe-jump="nonSealing">非密封管螺纹</button>
+                    <button class="chip" data-pipe-jump="sealing">密封管螺纹</button>
+                    <button class="chip" data-pipe-jump="taper">锥管螺纹</button>
+                    <button class="chip" data-pipe-jump="metricTaper">米制锥螺纹</button>
+                </div>
+            </div>
+            <div id="pipe-blocks"></div>
+
+            <section class="card guide-card" aria-labelledby="guide-title">
+                <div class="card-title" id="guide-title">四类管螺纹的特点与选用原则</div>
+                <div class="table-wrap guide-table">
+                    <table class="data-table">
+                        <thead><tr>
+                            <th>类型</th><th>牙型角 / 锥度</th><th>特点</th><th>使用场合</th><th>选用原则</th>
+                        </tr></thead>
+                        <tbody>
+                            <tr>
+                                <td class="guide-name">非密封管螺纹<br><span class="guide-code">G</span></td>
+                                <td>55°<br>圆柱，无锥度</td>
+                                <td>内外螺纹均为圆柱，本身无密封能力，靠垫片、密封圈或密封填料另行密封；尺寸代号为管子通径（英寸），不是螺纹大径。</td>
+                                <td>管路及管件的机械连接与定位，如水嘴、接头、穿线管等不要求螺纹本身密封的场合。</td>
+                                <td>只要求连接固定时选；外螺纹分 A、B 两级，精度或防漏要求较高时优先 A 级；靠螺纹密封的场合不要选。</td>
+                            </tr>
+                            <tr>
+                                <td class="guide-name">密封管螺纹<br><span class="guide-code">Rp / Rc / R1 / R2</span></td>
+                                <td>55°<br>锥度 1:16</td>
+                                <td>牙顶牙底为圆弧，旋紧时锥面过盈压紧实现密封，一般配密封填料；分柱/锥（Rp 内 + R1 外）与锥/锥（Rc 内 + R2 外）两种配合。</td>
+                                <td>水、油、气等中低压管路的密封连接，应用最广的英制密封螺纹。</td>
+                                <td>内孔便于加工攻丝时用柱/锥 Rp/R1；密封可靠性要求更高、压力较高或需承受振动时用锥/锥 Rc/R2；与 G 牙型相同但公差不同，不可互相代用。</td>
+                            </tr>
+                            <tr>
+                                <td class="guide-name">锥管螺纹<br><span class="guide-code">NPT</span></td>
+                                <td>60°<br>锥度 1:16</td>
+                                <td>牙型为平顶或圆顶，靠锥面过盈配合并借助密封胶/生料带密封；尺寸代号同样为英制通径，不直接换算成毫米。</td>
+                                <td>北美体系管路及仪表、石化、液压气动接头，常见于进口设备配套。</td>
+                                <td>与 55° 管螺纹牙型角不同，严禁混旋；须与同体系内外螺纹配套，注意基准距离与装配余量，拆装频繁处宜控制拧紧量。</td>
+                            </tr>
+                            <tr>
+                                <td class="guide-name">米制锥螺纹<br><span class="guide-code">ZM（新版 Mc / Mp）</span></td>
+                                <td>60°<br>锥度 1:16</td>
+                                <td>以公称直径×螺距标注的米制密封螺纹，分锥/锥与柱/锥配合，对应标准型与短型两种基准距离。</td>
+                                <td>水、煤气、油、气路的一般密封连接，适合与米制尺寸体系统一的产品。</td>
+                                <td>锥/锥配合选标准型基准距离（不标 S），柱/锥配合选短型（标 -S）；不可与 55° 英制管螺纹互换；新版以 Mc（圆锥）、Mp（圆柱内）标注。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="guide-notes">
+                    <strong>选用速记：</strong>
+                    ① 先定是否密封——不密封用 G，要密封在 55° 密封管螺纹、60° 锥管螺纹、米制锥螺纹中选；
+                    ② 再定尺寸体系——英制管路沿用 G / R / NPT，米制设计优先米制锥螺纹；
+                    ③ 牙型角、锥度与配合形式必须一致，55° 与 60° 不可旋合，同一尺寸代号的 G 与 R 也不能互换；
+                    ④ 密封螺纹推荐配合密封介质使用，且不宜反复拆装，关键承压场合按实际工况校核壁厚与拧紧量。
+                </div>
+            </section>
+        </section>
+
+        <!-- 梯形螺纹 -->
+        <section id="tab-trap" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-trap">
+            <div class="toolbar card">
+                <div class="toolbar-row">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" id="trap-search" placeholder="精确匹配直径或螺距，如 40、8、20" autocomplete="off">
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <span class="filter-label">直径系列</span>
+                    <button class="chip active" data-trap-series="all">全部</button>
+                    <button class="chip" data-trap-series="第一系列">第一系列</button>
+                    <button class="chip" data-trap-series="第二系列">第二系列</button>
+                    <span class="divider"></span>
+                    <button class="chip toggle" id="trap-prefer-only">只看优先螺距</button>
+                    <span class="legend"><i class="dot dot-green"></i>优先螺距</span>
+                </div>
+                <div class="filter-row quick-d">
+                    <span class="filter-label">常用直径</span>
+                    <button class="chip sm" data-trap-d="">清除</button>
+                    <button class="chip sm" data-trap-d="10">10</button>
+                    <button class="chip sm" data-trap-d="12">12</button>
+                    <button class="chip sm" data-trap-d="16">16</button>
+                    <button class="chip sm" data-trap-d="20">20</button>
+                    <button class="chip sm" data-trap-d="24">24</button>
+                    <button class="chip sm" data-trap-d="32">32</button>
+                    <button class="chip sm" data-trap-d="40">40</button>
+                    <button class="chip sm" data-trap-d="50">50</button>
+                    <button class="chip sm" data-trap-d="60">60</button>
+                    <button class="chip sm" data-trap-d="80">80</button>
+                    <button class="chip sm" data-trap-d="100">100</button>
+                    <button class="chip sm" data-trap-d="120">120</button>
+                    <button class="chip sm" data-trap-d="160">160</button>
+                    <button class="chip sm" data-trap-d="200">200</button>
+                </div>
+            </div>
+
+            <div class="card profile-card">
+                <div class="card-title">牙型与螺距参数</div>
+                <div class="mark-example"><span class="ex-label">标记示例</span>
+                    <span class="ex-item"><code>Tr40×7</code>单线右旋，螺距 7</span>
+                    <span class="ex-item"><code>Tr40×7-LH</code>左旋</span>
+                    <span class="ex-item"><code>Tr40×14(P7)-7e</code>双线，导程 14、螺距 7、外螺纹公差带 7e</span>
+                    <span class="ex-item"><code>Tr40×7-7H/7e</code>螺纹副</span>
+                </div>
+                <div class="profile-wrap">
+                    <div class="profile-svg">
+                        <svg viewBox="0 0 320 132" role="img" aria-label="梯形螺纹牙型参数示意">
+                            <defs>
+                                <linearGradient id="toothGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e3a8a"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M10 44 L45 44 L63 96 L87 96 L105 44 L140 44 L158 96 L182 96 L200 44 L235 44 L253 96 L277 96 L295 44 L310 44 L310 112 L10 112 Z"
+                                  fill="url(#toothGrad)" opacity=".14"/>
+                            <polyline points="10,44 45,44 63,96 87,96 105,44 140,44 158,96 182,96 200,44 235,44 253,96 277,96 295,44 310,44"
+                                      fill="none" stroke="#1E40AF" stroke-width="2.2" stroke-linejoin="round"/>
+                            <line x1="10" y1="44" x2="310" y2="44" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+                            <line x1="63" y1="22" x2="182" y2="22" stroke="#dc2626" stroke-width="1.2"/>
+                            <line x1="63" y1="16" x2="63" y2="28" stroke="#dc2626" stroke-width="1.2"/>
+                            <line x1="182" y1="16" x2="182" y2="28" stroke="#dc2626" stroke-width="1.2"/>
+                            <text x="122" y="17" fill="#b91c1c" font-size="12" font-weight="700" text-anchor="middle" font-family="Consolas,monospace">P</text>
+                            <line x1="45" y1="44" x2="45" y2="96" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="3 2"/>
+                            <text x="37" y="74" fill="#15803d" font-size="11" font-weight="600" text-anchor="end" font-family="Consolas,monospace">H4=h3</text>
+                            <text x="160" y="128" fill="#4B5768" font-size="11" text-anchor="middle">牙型角 30° · 间隙 ac · 牙高 H4=h3=0.5P+ac</text>
+                        </svg>
+                    </div>
+                    <div class="table-wrap profile-table">
+                        <table class="data-table compact">
+                            <thead><tr><th>螺距 P</th><th>间隙 ac</th><th>牙高 H4=h3</th><th>R1max</th><th>R2max</th></tr></thead>
+                            <tbody id="trap-pitch-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="trap-blocks"></div>
+        </section>
+    </main>
+
+    <footer class="footer">本工具数据仅供工程参考，关键尺寸请以正式标准文本为准</footer>
+</div>
+
+<noscript>
+    <p style="text-align:center;padding:40px 20px;color:#64748b">本工具的查询与渲染依赖 JavaScript，当前浏览器已禁用它。</p>
+</noscript>
+<script src="thread-data.js"></script>
+<script src="profile-svg.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
