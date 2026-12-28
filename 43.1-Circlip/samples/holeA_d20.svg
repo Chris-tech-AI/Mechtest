@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1560" viewBox="0 0 1440 1560">
+
+<defs>
+  <pattern id="hatch-metal" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="12" stroke="#94A3B8" stroke-width="2"/>
+  </pattern>
+  <pattern id="hatch-part" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(135)">
+    <line x1="0" y1="0" x2="0" y2="12" stroke="#93C5FD" stroke-width="2"/>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+  </marker>
+  <marker id="leaderArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M0,0 L10,5 L0,10 z" fill="#64748B"/>
+  </marker>
+  <style>
+    .t { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+    .dimline { stroke: #475569; stroke-width: 1.5; fill: none; }
+    .extline { stroke: #64748B; stroke-width: 1; fill: none; }
+    .leader { stroke: #64748B; stroke-width: 1.2; fill: none; }
+    .center { stroke: #94A3B8; stroke-width: 1.4; stroke-dasharray: 22 6 4 6; fill: none; }
+    .outline { stroke: #0F172A; stroke-width: 2.6; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .val { font-family: "Microsoft YaHei", sans-serif; font-size: 19px; font-weight: 700; fill: #0F172A; }
+    .lbl { font-family: "Microsoft YaHei", sans-serif; font-size: 17px; fill: #475569; }
+  </style>
+</defs>
+<rect width="1440" height="1560" fill="#FFFFFF"/>
+<!-- 标题栏 -->
+<rect x="0" y="0" width="1440" height="96" fill="#f0fdf4"/>
+<rect x="0" y="92" width="1440" height="4" fill="#15803d"/>
+<text class="t" x="60" y="58" font-size="32" font-weight="700" fill="#0F172A">孔用 A 型弹性挡圈 · 装配示意图</text>
+<text class="t" x="60" y="84" font-size="17" fill="#475569">轴向装配剖面 + 挡圈正视图 + 侧视厚度图 · 示例规格 d1 = 20 mm</text>
+<rect x="1150" y="26" width="230" height="44" rx="22" fill="#15803d"/>
+<text class="t" x="1265" y="55" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">装在孔内</text>
+
+<!-- 上半区：正视图 + 侧视图 + 图例 -->
+<text class="t" x="60" y="140" font-size="19" font-weight="700" fill="#15803d">① 挡圈正视图</text>
+<image x="142.4" y="175.0" width="375.2" height="360.0" transform="rotate(180 330.0 355.0)" href="data:image/png;base64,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" preserveAspectRatio="xMidYMid meet"/>
+<line class="dimline" x1="147.4" y1="358.9" x2="513.1" y2="358.9" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text class="val" x="330.3" y="344.9" text-anchor="middle">d3 挡圈外径 = 21.5</text>
+
+<text class="t" x="1040" y="140" font-size="19" font-weight="700" fill="#15803d">② 侧视厚度图</text>
+<line class="center" x1="1098.0" y1="340.0" x2="1202.0" y2="340.0"/>
+<rect x="1145.0" y="212.5" width="10.0" height="255.0" fill="#FFFFFF" stroke="#15803d" stroke-width="2.4" rx="2"/>
+<rect x="1145.0" y="212.5" width="10.0" height="30" fill="#16a34a"/>
+<rect x="1145.0" y="437.5" width="10.0" height="30" fill="#16a34a"/>
+<line class="extline" x1="1145.0" y1="204.5" x2="1145.0" y2="170.5"/>
+<line class="extline" x1="1155.0" y1="204.5" x2="1155.0" y2="170.5"/>
+<line class="dimline" x1="1145.0" y1="178.5" x2="1155.0" y2="178.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text class="val" x="1168.0" y="184.5">h 1</text>
+
+<!-- 图例 -->
+<g transform="translate(940, 500)">
+  <rect x="0" y="0" width="18" height="18" rx="2" fill="#16a34a"/>
+  <text class="t" x="30" y="15" font-size="16" fill="#475569">弹性挡圈</text>
+  <rect x="150" y="0" width="18" height="18" rx="2" fill="#E2E8F0" stroke="#94A3B8"/>
+  <text class="t" x="180" y="15" font-size="16" fill="#475569">孔壁 / 机座</text>
+  <rect x="0" y="34" width="18" height="18" rx="2" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text class="t" x="30" y="49" font-size="16" fill="#475569">卡簧沟槽</text>
+  <rect x="150" y="34" width="18" height="18" rx="2" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text class="t" x="180" y="49" font-size="16" fill="#475569">被限位零件</text>
+</g>
+
+<line x1="60" y1="608" x2="1380" y2="608" stroke="#CBD5E1" stroke-width="1.5"/>
+<text class="t" x="60" y="642" font-size="19" font-weight="700" fill="#15803d">③ 轴向装配剖面（挡圈嵌入沟槽，限位零件）</text>
+
+<line class="center" x1="160.0" y1="1050.0" x2="1230.0" y2="1050.0"/>
+<path d="M 190.0,678.0 L 1160.0,678.0 L 1160.0,750.0 L 1115.0,750.0 L 1115.0,735.0 L 1082.0,735.0 L 1082.0,750.0 L 190.0,750.0 Z" fill="#E2E8F0" stroke="#334155" stroke-width="2.4"/>
+<path d="M 190.0,678.0 L 1160.0,678.0 L 1160.0,750.0 L 1115.0,750.0 L 1115.0,735.0 L 1082.0,735.0 L 1082.0,750.0 L 190.0,750.0 Z" fill="url(#hatch-metal)"/>
+<path d="M 190.0,1422.0 L 1160.0,1422.0 L 1160.0,1350.0 L 1115.0,1350.0 L 1115.0,1365.0 L 1082.0,1365.0 L 1082.0,1350.0 L 190.0,1350.0 Z" fill="#E2E8F0" stroke="#334155" stroke-width="2.4"/>
+<path d="M 190.0,1422.0 L 1160.0,1422.0 L 1160.0,1350.0 L 1115.0,1350.0 L 1115.0,1365.0 L 1082.0,1365.0 L 1082.0,1350.0 L 190.0,1350.0 Z" fill="url(#hatch-metal)"/>
+<rect x="1082.0" y="735.0" width="33.0" height="15.0" fill="#FEF3C7" opacity="0.9"/>
+<rect x="1082.0" y="1350.0" width="33.0" height="15.0" fill="#FEF3C7" opacity="0.9"/>
+<rect x="1082.0" y="735.0" width="30.0" height="39.0" fill="#16a34a" stroke="#15803d" stroke-width="2"/>
+<rect x="1082.0" y="1326.0" width="30.0" height="39.0" fill="#16a34a" stroke="#15803d" stroke-width="2"/>
+<rect x="710.0" y="750.0" width="372.0" height="600.0" fill="#EFF6FF" stroke="#15803d" stroke-width="2"/>
+<rect x="710.0" y="750.0" width="372.0" height="600.0" fill="url(#hatch-part)"/>
+<text class="lbl" x="742.0" y="1034.0">孔内零件</text>
+<text class="lbl" x="742.0" y="1072.0">（被挡圈限位）</text>
+<line class="extline" x1="190.0" y1="750.0" x2="147.0" y2="750.0"/>
+<line class="extline" x1="190.0" y1="1350.0" x2="147.0" y2="1350.0"/>
+<line class="dimline" x1="140.0" y1="750.0" x2="140.0" y2="1350.0" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text class="val" x="126.0" y="1056.0" text-anchor="end">d1 = 20</text>
+<line class="extline" x1="1112.0" y1="735.0" x2="1273.0" y2="735.0"/>
+<line class="extline" x1="1112.0" y1="1365.0" x2="1273.0" y2="1365.0"/>
+<line class="dimline" x1="1280.0" y1="735.0" x2="1280.0" y2="1365.0" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text class="val" x="1266.0" y="1056.0" text-anchor="end">d2 = 21</text>
+<line class="extline" x1="1082.0" y1="666.0" x2="1082.0" y2="653.0"/>
+<line class="extline" x1="1115.0" y1="666.0" x2="1115.0" y2="653.0"/>
+<line class="dimline" x1="1082.0" y1="660.0" x2="1115.0" y2="660.0" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text class="val" x="1070.0" y="651.0" text-anchor="end">m 1.1</text>
+<line class="extline" x1="1115.0" y1="666.0" x2="1115.0" y2="653.0"/>
+<line class="extline" x1="1160.0" y1="666.0" x2="1160.0" y2="653.0"/>
+<line class="dimline" x1="1115.0" y1="660.0" x2="1160.0" y2="660.0" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<text class="val" x="1172.0" y="651.0" text-anchor="start">n 1.5</text>
+
+<!-- 参数条 -->
+<text class="t" x="60" y="1436" font-size="16" font-weight="700" fill="#475569">图中参数（单位 mm）</text>
+<rect x="60" y="1450" width="210" height="72" rx="8" fill="#1E40AF" stroke="#CBD5E1" stroke-width="1"/>
+<text class="lbl" x="165.0" y="1477" text-anchor="middle" style="fill:#FFFFFF" font-size="15">公称规格 d1</text>
+<text class="val" x="165.0" y="1507" text-anchor="middle" style="fill:#FFFFFF" font-size="22">20</text>
+<rect x="282" y="1450" width="210" height="72" rx="8" fill="#dcfce7" stroke="#CBD5E1" stroke-width="1"/>
+<text class="lbl" x="387.0" y="1477" text-anchor="middle" style="fill:#0F172A" font-size="15">h 厚度</text>
+<text class="val" x="387.0" y="1507" text-anchor="middle" style="fill:#0F172A" font-size="22">1</text>
+<rect x="504" y="1450" width="210" height="72" rx="8" fill="#dcfce7" stroke="#CBD5E1" stroke-width="1"/>
+<text class="lbl" x="609.0" y="1477" text-anchor="middle" style="fill:#0F172A" font-size="15">d3 挡圈外径</text>
+<text class="val" x="609.0" y="1507" text-anchor="middle" style="fill:#0F172A" font-size="22">21.5</text>
+<rect x="726" y="1450" width="210" height="72" rx="8" fill="#FEF3C7" stroke="#CBD5E1" stroke-width="1"/>
+<text class="lbl" x="831.0" y="1477" text-anchor="middle" style="fill:#0F172A" font-size="15">d2 槽径</text>
+<text class="val" x="831.0" y="1507" text-anchor="middle" style="fill:#0F172A" font-size="22">21</text>
+<rect x="948" y="1450" width="210" height="72" rx="8" fill="#FEF3C7" stroke="#CBD5E1" stroke-width="1"/>
+<text class="lbl" x="1053.0" y="1477" text-anchor="middle" style="fill:#0F172A" font-size="15">m 沟槽宽</text>
+<text class="val" x="1053.0" y="1507" text-anchor="middle" style="fill:#0F172A" font-size="22">1.1</text>
+<rect x="1170" y="1450" width="210" height="72" rx="8" fill="#FEF3C7" stroke="#CBD5E1" stroke-width="1"/>
+<text class="lbl" x="1275.0" y="1477" text-anchor="middle" style="fill:#0F172A" font-size="15">n 最小边距</text>
+<text class="val" x="1275.0" y="1507" text-anchor="middle" style="fill:#0F172A" font-size="22">1.5</text>
+</svg>

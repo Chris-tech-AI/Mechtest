@@ -68,6 +68,10 @@ var ITEMS = [
     desc: '强度、刚度与应力应变数据，安全系数取值参考。', descEn: 'Strength, stiffness, stress-strain data and safety factor references.', url: '' },
   { name: '标准件',   en: 'Standard Parts',      group: 'material', icon: 'bolt',
     desc: '螺栓、螺母、垫圈、挡圈等常用规格库与标记。', descEn: 'Bolts, nuts, washers and retaining rings - size libraries and designations.', url: '' },
+  { name: '弹性挡圈', en: 'Circlips',            group: 'material', icon: 'circlip',
+    desc: '孔用 / 轴用 A、B 型挡圈与沟槽尺寸速查，附装配示意图。',
+    descEn: 'Hole and shaft circlips (type A/B) and groove dimensions with assembly diagrams.',
+    url: '43.1-Circlip/index.html' },
   { name: '键&销',    en: 'Keys & Pins',         group: 'material', icon: 'key',
     desc: '平键、花键与销连接的规格及强度校核。', descEn: 'Parallel keys, splines and pins - sizes and strength checks.', url: '44-Keypins/index.html' },
   { name: '螺纹',     en: 'Threads',             group: 'material', icon: 'thread',
@@ -101,5 +105,6 @@ var ICONS = {
   key:       '<rect x="2.8" y="9" width="10.4" height="6" rx="1"/><circle cx="18" cy="12" r="3.2"/><path d="M13.2 12h1.6"/>',
   thread:    '<rect x="3" y="6.5" width="18" height="11" rx="1.2"/><path d="M6.6 6.5 9.4 17.5M11.2 6.5l2.8 11M15.8 6.5l2.8 11"/>',
   spring:    '<path d="M5 4.6h14M5 19.4h14"/><path d="M7 4.6 17 7.6 7 10.6 17 13.6 7 16.6 17 19.4"/>',
-  bearing:   '<circle cx="12" cy="12" r="8.8"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="6.3" r="1.3"/><circle cx="12" cy="17.7" r="1.3"/><circle cx="6.3" cy="12" r="1.3"/><circle cx="17.7" cy="12" r="1.3"/>'
+  bearing:   '<circle cx="12" cy="12" r="8.8"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="6.3" r="1.3"/><circle cx="12" cy="17.7" r="1.3"/><circle cx="6.3" cy="12" r="1.3"/><circle cx="17.7" cy="12" r="1.3"/>',
+  circlip:   '<path d="M6.8 18.4a8.4 8.4 0 1 1 10.4 0"/><path d="M6.8 18.4 4.5 21h3.6"/><path d="M17.2 18.4 19.5 21h-3.6"/><circle cx="6.2" cy="18.8" r="1.2"/><circle cx="17.8" cy="18.8" r="1.2"/>'
 };

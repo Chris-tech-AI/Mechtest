@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>弹性挡圈尺寸速查 · 工程参考工具库</title>
+    <meta name="description" content="孔用与轴用弹性挡圈（A型标准型、B型重型）基本尺寸速查：公称规格、挡圈厚度与外径/内径、沟槽直径、槽宽与槽边最小距离。">
+    <meta name="theme-color" content="#1E40AF">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="../shared/tokens.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+    <div class="back-hub-bar">
+        <a class="back-hub" href="../index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M10.5 6.8 5 12l5.5 5.2"/></svg>
+            返回工具库
+        </a>
+    </div>
+
+    <header class="header">
+        <h1>弹性挡圈尺寸速查</h1>
+        <div class="subtitle">孔用 / 轴用 · A型（标准型） / B型（重型） — 挡圈与沟槽基本尺寸</div>
+    </header>
+
+    <nav class="tab-bar" role="tablist" aria-label="弹性挡圈类别">
+        <button class="tab-btn active" id="tabbtn-query" data-tab="query" role="tab" aria-selected="true" aria-controls="tab-query">弹性挡圈查询</button>
+        <button class="tab-btn" id="tabbtn-holeA" data-tab="holeA" role="tab" aria-selected="false" aria-controls="tab-holeA">孔用A型</button>
+        <button class="tab-btn" id="tabbtn-shaftA" data-tab="shaftA" role="tab" aria-selected="false" aria-controls="tab-shaftA">轴用A型</button>
+        <button class="tab-btn" id="tabbtn-holeB" data-tab="holeB" role="tab" aria-selected="false" aria-controls="tab-holeB">孔用B型</button>
+        <button class="tab-btn" id="tabbtn-shaftB" data-tab="shaftB" role="tab" aria-selected="false" aria-controls="tab-shaftB">轴用B型</button>
+    </nav>
+
+    <main>
+        <!-- 弹性挡圈查询 -->
+        <section id="tab-query" class="tab-panel active" role="tabpanel" aria-labelledby="tabbtn-query">
+            <div class="toolbar card input-diagram">
+                <div class="input-side">
+                    <div class="toolbar-row">
+                        <div class="form-group">
+                            <label for="query-d">公称规格 d1 (mm)</label>
+                            <input type="number" id="query-d" value="20" step="1" min="3" max="300" placeholder="输入公称直径，如 20">
+                        </div>
+                        <div class="form-group">
+                            <label for="query-type">挡圈型式</label>
+                            <select id="query-type">
+                                <option value="all">全部型式</option>
+                                <option value="holeA">孔用 A型（标准型）</option>
+                                <option value="shaftA">轴用 A型（标准型）</option>
+                                <option value="holeB">孔用 B型（重型）</option>
+                                <option value="shaftB">轴用 B型（重型）</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="quick-row">
+                        <span class="quick-label">常用直径</span>
+                        <button class="chip sm" data-query-d="8">8</button>
+                        <button class="chip sm" data-query-d="10">10</button>
+                        <button class="chip sm" data-query-d="12">12</button>
+                        <button class="chip sm" data-query-d="15">15</button>
+                        <button class="chip sm" data-query-d="20">20</button>
+                        <button class="chip sm" data-query-d="25">25</button>
+                        <button class="chip sm" data-query-d="30">30</button>
+                        <button class="chip sm" data-query-d="40">40</button>
+                        <button class="chip sm" data-query-d="50">50</button>
+                        <button class="chip sm" data-query-d="60">60</button>
+                        <button class="chip sm" data-query-d="80">80</button>
+                        <button class="chip sm" data-query-d="100">100</button>
+                    </div>
+                    <div class="current-spec" id="query-spec"></div>
+                </div>
+                <div class="diagram-side" id="query-diagram"></div>
+            </div>
+        </section>
+
+        <!-- 孔用A型 -->
+        <section id="tab-holeA" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-holeA">
+            <div class="toolbar card input-diagram">
+                <div class="input-side">
+                <div class="toolbar-row">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" id="holeA-search" placeholder="输入公称规格 d1，如 20、50" autocomplete="off">
+                    </div>
+                </div>
+                <div class="filter-row quick-d">
+                    <span class="filter-label">常用规格</span>
+                    <button class="chip sm" data-table-d="holeA" data-d="">清除</button>
+                    <button class="chip sm" data-table-d="holeA" data-d="8">8</button>
+                    <button class="chip sm" data-table-d="holeA" data-d="10">10</button>
+                    <button class="chip sm" data-table-d="holeA" data-d="12">12</button>
+                    <button class="chip sm" data-table-d="holeA" data-d="16">16</button>
+                    <button class="chip sm" data-table-d="holeA" data-d="20">20</button>
+                    <button class="chip sm" data-table-d="holeA" data-d="25">25</button>
+                    <button class="chip sm" data-table-d="holeA" data-d="30">30</button>
+                    <button class="chip sm" data-table-d="holeA" data-d="40">40</button>
+                    <button class="chip sm" data-table-d="holeA" data-d="50">50</button>
+                    <button class="chip sm" data-table-d="holeA" data-d="60">60</button>
+                    <button class="chip sm" data-table-d="holeA" data-d="80">80</button>
+                    <button class="chip sm" data-table-d="holeA" data-d="100">100</button>
+                </div>
+                <div class="current-spec" id="holeA-spec"></div>
+                </div>
+                <div class="diagram-side" id="holeA-diagram"></div>
+            </div>
+            <div class="card">
+                <div class="card-title">孔用 A型 <span class="section-badge">标准型</span></div>
+                <div class="table-wrap"><table class="data-table" id="holeA-table"></table></div>
+            </div>
+        </section>
+
+        <!-- 轴用A型 -->
+        <section id="tab-shaftA" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-shaftA">
+            <div class="toolbar card input-diagram">
+                <div class="input-side">
+                <div class="toolbar-row">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" id="shaftA-search" placeholder="输入公称规格 d1，如 20、50" autocomplete="off">
+                    </div>
+                </div>
+                <div class="filter-row quick-d">
+                    <span class="filter-label">常用规格</span>
+                    <button class="chip sm" data-table-d="shaftA" data-d="">清除</button>
+                    <button class="chip sm" data-table-d="shaftA" data-d="8">8</button>
+                    <button class="chip sm" data-table-d="shaftA" data-d="10">10</button>
+                    <button class="chip sm" data-table-d="shaftA" data-d="12">12</button>
+                    <button class="chip sm" data-table-d="shaftA" data-d="16">16</button>
+                    <button class="chip sm" data-table-d="shaftA" data-d="20">20</button>
+                    <button class="chip sm" data-table-d="shaftA" data-d="25">25</button>
+                    <button class="chip sm" data-table-d="shaftA" data-d="30">30</button>
+                    <button class="chip sm" data-table-d="shaftA" data-d="40">40</button>
+                    <button class="chip sm" data-table-d="shaftA" data-d="50">50</button>
+                    <button class="chip sm" data-table-d="shaftA" data-d="60">60</button>
+                    <button class="chip sm" data-table-d="shaftA" data-d="80">80</button>
+                    <button class="chip sm" data-table-d="shaftA" data-d="100">100</button>
+                </div>
+                <div class="current-spec" id="shaftA-spec"></div>
+                </div>
+                <div class="diagram-side" id="shaftA-diagram"></div>
+            </div>
+            <div class="card">
+                <div class="card-title">轴用 A型 <span class="section-badge">标准型</span></div>
+                <div class="table-wrap"><table class="data-table" id="shaftA-table"></table></div>
+            </div>
+        </section>
+
+        <!-- 孔用B型 -->
+        <section id="tab-holeB" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-holeB">
+            <div class="toolbar card input-diagram">
+                <div class="input-side">
+                <div class="toolbar-row">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" id="holeB-search" placeholder="输入公称规格 d1，如 20、50" autocomplete="off">
+                    </div>
+                </div>
+                <div class="filter-row quick-d">
+                    <span class="filter-label">常用规格</span>
+                    <button class="chip sm" data-table-d="holeB" data-d="">清除</button>
+                    <button class="chip sm" data-table-d="holeB" data-d="20">20</button>
+                    <button class="chip sm" data-table-d="holeB" data-d="25">25</button>
+                    <button class="chip sm" data-table-d="holeB" data-d="30">30</button>
+                    <button class="chip sm" data-table-d="holeB" data-d="40">40</button>
+                    <button class="chip sm" data-table-d="holeB" data-d="50">50</button>
+                    <button class="chip sm" data-table-d="holeB" data-d="60">60</button>
+                    <button class="chip sm" data-table-d="holeB" data-d="80">80</button>
+                    <button class="chip sm" data-table-d="holeB" data-d="100">100</button>
+                </div>
+                <div class="current-spec" id="holeB-spec"></div>
+                </div>
+                <div class="diagram-side" id="holeB-diagram"></div>
+            </div>
+            <div class="card">
+                <div class="card-title">孔用 B型 <span class="section-badge">重型</span></div>
+                <div class="table-wrap"><table class="data-table" id="holeB-table"></table></div>
+            </div>
+        </section>
+
+        <!-- 轴用B型 -->
+        <section id="tab-shaftB" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-shaftB">
+            <div class="toolbar card input-diagram">
+                <div class="input-side">
+                <div class="toolbar-row">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <input type="search" id="shaftB-search" placeholder="输入公称规格 d1，如 20、50" autocomplete="off">
+                    </div>
+                </div>
+                <div class="filter-row quick-d">
+                    <span class="filter-label">常用规格</span>
+                    <button class="chip sm" data-table-d="shaftB" data-d="">清除</button>
+                    <button class="chip sm" data-table-d="shaftB" data-d="15">15</button>
+                    <button class="chip sm" data-table-d="shaftB" data-d="20">20</button>
+                    <button class="chip sm" data-table-d="shaftB" data-d="25">25</button>
+                    <button class="chip sm" data-table-d="shaftB" data-d="30">30</button>
+                    <button class="chip sm" data-table-d="shaftB" data-d="40">40</button>
+                    <button class="chip sm" data-table-d="shaftB" data-d="50">50</button>
+                    <button class="chip sm" data-table-d="shaftB" data-d="60">60</button>
+                    <button class="chip sm" data-table-d="shaftB" data-d="80">80</button>
+                    <button class="chip sm" data-table-d="shaftB" data-d="100">100</button>
+                </div>
+                <div class="current-spec" id="shaftB-spec"></div>
+                </div>
+                <div class="diagram-side" id="shaftB-diagram"></div>
+            </div>
+            <div class="card">
+                <div class="card-title">轴用 B型 <span class="section-badge">重型</span></div>
+                <div class="table-wrap"><table class="data-table" id="shaftB-table"></table></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">本工具数据仅供工程参考，关键尺寸请以正式标准文本为准</footer>
+</div>
+
+<noscript>
+    <p style="text-align:center;padding:40px 20px;color:#64748b">本工具的查询与渲染依赖 JavaScript，当前浏览器已禁用它。</p>
+</noscript>
+<script src="circlip-data.js"></script>
+<script src="diagram.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
