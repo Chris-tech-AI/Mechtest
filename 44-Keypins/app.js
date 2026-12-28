@@ -159,7 +159,7 @@
     function renderResult(row, d) {
         var html = '';
 
-        html += '<div class="section-label">轴槽/毂槽 公差</div>' +
+        html += '<div class="section-label">轴槽/毂槽 宽度公差</div>' +
             '<div class="fit-grid">' +
 
             '<article class="fit-card" data-fit="loose">' +
@@ -170,7 +170,7 @@
 
             '<article class="fit-card" data-fit="normal">' +
             '<div class="fit-card-head"><span class="fit-name">一般</span><span class="fit-tag">过渡配合</span></div>' +
-            fitRow('轴槽', 'N8', row.normalShaft) +
+            fitRow('轴槽', 'N9', row.normalShaft) +
             fitRow('毂槽', 'JS9', row.normalHub) +
             '</article>' +
 
