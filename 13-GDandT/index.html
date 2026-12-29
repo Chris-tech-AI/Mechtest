@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>形位公差速查与选型 · GB/T 1184 / GB/T 1182</title>
+    <meta name="description" content="GB/T 1184 未注形位公差 H/K/L 查表、GB/T 1182 十四项几何公差符号与公差带图解、按零件特征快速选型。">
+    <meta name="theme-color" content="#1E40AF">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- 本地令牌兜底：独立预览 ../shared 不可达时保证样式完整；全库打开时由 shared 覆盖 -->
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="../shared/tokens.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+    <div class="back-hub-bar">
+        <a class="back-hub" href="../index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M10.5 6.8 5 12l5.5 5.2"/></svg>
+            返回工具库
+        </a>
+    </div>
+
+    <header class="header">
+        <h1>形位公差速查与选型</h1>
+        <div class="subtitle">
+            GB/T 1184-1996 未注公差值 · GB/T 1182-2018 几何公差标注
+            <span class="sub-sep">|</span>
+            14 项符号 · 公差带图解 · 按要素反查
+        </div>
+    </header>
+
+    <!-- 常驻快选条：全模块随时定位任意公差 -->
+    <section class="quickbar" aria-label="符号快选与搜索">
+        <div class="quickbar-top">
+            <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input type="search" id="gdt-search" placeholder="搜索公差、要素或场景，如：圆柱、跳动、键槽、孔组…" autocomplete="off">
+                <div class="search-dropdown" id="search-dropdown" hidden></div>
+            </div>
+            <span class="quickbar-hint">点符号看详情</span>
+        </div>
+        <div class="symbol-rail" id="symbol-rail"></div>
+    </section>
+
+    <nav class="tab-bar" role="tablist" aria-label="形位公差分类">
+        <button class="tab-btn active" data-tab="tab1" id="tabbtn-tab1" role="tab" aria-selected="true" aria-controls="tab1">1. 直线度 / 平面度</button>
+        <button class="tab-btn" data-tab="tab2" id="tabbtn-tab2" role="tab" aria-selected="false" aria-controls="tab2">2. 圆度 / 圆柱度</button>
+        <button class="tab-btn" data-tab="tab3" id="tabbtn-tab3" role="tab" aria-selected="false" aria-controls="tab3">3. 平行度 / 垂直度 / 倾斜度</button>
+        <button class="tab-btn" data-tab="tab4" id="tabbtn-tab4" role="tab" aria-selected="false" aria-controls="tab4">4. 同轴度 / 对称度 / 圆跳动 / 全跳动</button>
+        <button class="tab-btn tab-new" data-tab="tab5" id="tabbtn-tab5" role="tab" aria-selected="false" aria-controls="tab5">5. 未注公差 GB/T 1184</button>
+        <button class="tab-btn tab-new" data-tab="tab6" id="tabbtn-tab6" role="tab" aria-selected="false" aria-controls="tab6">6. 全符号速查 / 选型</button>
+        <button class="tab-btn tab-new" data-tab="tab7" id="tabbtn-tab7" role="tab" aria-selected="false" aria-controls="tab7">7. 标注与检测速查</button>
+        <button class="tab-btn tab-new" data-tab="tab8" id="tabbtn-tab8" role="tab" aria-selected="false" aria-controls="tab8">8. 附录B 注出公差值表</button>
+        <button class="tab-btn tab-new" data-tab="tab9" id="tabbtn-tab9" role="tab" aria-selected="false" aria-controls="tab9">9. 形位 ↔ 尺寸公差对应</button>
+    </nav>
+
+    <main>
+        <!-- 1~4：按用户分类的公差卡片，每组顶部带本组注出公差速查 -->
+        <section id="tab1" class="tab-panel active" role="tabpanel" aria-labelledby="tabbtn-tab1"><div class="inline-lookup" data-table="B1"></div><div class="item-list" data-items="tab1"></div></section>
+        <section id="tab2" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-tab2"><div class="inline-lookup" data-table="B2"></div><div class="item-list" data-items="tab2"></div></section>
+        <section id="tab3" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-tab3"><div class="inline-lookup" data-table="B3"></div><div class="item-list" data-items="tab3"></div></section>
+        <section id="tab4" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-tab4"><div class="inline-lookup" data-table="B4"></div><div class="item-list" data-items="tab4"></div></section>
+
+        <!-- 5：GB/T 1184 未注公差 -->
+        <section id="tab5" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-tab5">
+            <div class="card intro-card">
+                <div class="card-title">未注形位公差速算 <span class="tag tag-accent">GB/T 1184-1996</span></div>
+                <p class="lead">图样未单独标注形位公差的要素，按标题栏或技术要求中注明的等级（H / K / L）查表判定。输入主参数，一次给出各项未注公差结论。</p>
+                <div class="gen-controls">
+                    <div class="gen-field">
+                        <label>公差等级</label>
+                        <div class="seg" id="grade-seg">
+                            <button type="button" class="seg-btn" data-grade="H">H <small>精密</small></button>
+                            <button type="button" class="seg-btn active" data-grade="K">K <small>中等</small></button>
+                            <button type="button" class="seg-btn" data-grade="L">L <small>粗糙</small></button>
+                        </div>
+                    </div>
+                    <div class="gen-field">
+                        <label for="gen-length">主参数 L（mm）</label>
+                        <input type="number" id="gen-length" value="50" min="0.1" step="1">
+                    </div>
+                    <div class="gen-field gen-action">
+                        <label>&nbsp;</label>
+                        <button type="button" class="btn-copy" id="copy-general">复制技术要求</button>
+                    </div>
+                </div>
+                <div class="quick-row">
+                    <span class="quick-label">常用长度:</span>
+                    <button class="chip" data-len="10">10</button>
+                    <button class="chip" data-len="30">30</button>
+                    <button class="chip" data-len="50">50</button>
+                    <button class="chip" data-len="100">100</button>
+                    <button class="chip" data-len="200">200</button>
+                    <button class="chip" data-len="500">500</button>
+                    <button class="chip" data-len="1500">1500</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">查询结果 <span class="muted" id="gen-query-label"></span></div>
+                <div class="gen-result" id="gen-result"></div>
+                <div class="note-block" id="gen-warn" hidden></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">标准原文数值表 <span class="muted">当前等级列与所在长度段已高亮</span></div>
+                <div id="gen-tables"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">其余项目的未注口径（无独立数值表）</div>
+                <div class="qual-list" id="gen-qualitative"></div>
+                <div class="note-block" id="gen-notes"></div>
+            </div>
+        </section>
+
+        <!-- 6：全符号速查 & 按要素反查 -->
+        <section id="tab6" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-tab6">
+            <div class="card">
+                <div class="card-title">14 项几何公差全符号 <span class="muted">点击任意卡片看公差带、判据与检测</span></div>
+                <div class="filter-row" id="group-filter">
+                    <button class="chip active" data-group="all">全部 (14)</button>
+                    <button class="chip" data-group="form">形状 (4)</button>
+                    <button class="chip" data-group="profile">轮廓 (2)</button>
+                    <button class="chip" data-group="orientation">方向 (3)</button>
+                    <button class="chip" data-group="location">位置 (3)</button>
+                    <button class="chip" data-group="runout">跳动 (2)</button>
+                </div>
+                <div class="symbol-grid" id="symbol-grid"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">按零件特征反查 <span class="muted">从「我要控制什么部位」选到该用的公差</span></div>
+                <div class="matrix" id="selection-matrix"></div>
+            </div>
+
+            <div class="card tip-card">
+                <div class="card-title">快速判定口诀</div>
+                <div class="tip-grid">
+                    <div><strong>形状</strong><span>自身弯不弯、平不平、圆不圆 → 无基准</span></div>
+                    <div><strong>方向</strong><span>相对基准成 0° / 90° / 理论角 → 必须有基准</span></div>
+                    <div><strong>位置</strong><span>轴线偏不偏、槽居不居中、孔在哪 → 带基准与理论尺寸</span></div>
+                    <div><strong>跳动</strong><span>绕基准轴回转的综合变动 → 单截面用圆跳动，全表面用全跳动</span></div>
+                </div>
+                <p class="tiny-note">公差值是公差带的<strong>全宽（或直径）</strong>，不是 ± 值；例如平面度 0.05 表示两平行面相距 0.05 mm。</p>
+            </div>
+        </section>
+
+        <!-- 7：标注与检测速查 -->
+        <section id="tab7" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-tab7">
+            <div class="card">
+                <div class="card-title">公差框格怎么读 <span class="muted">GB/T 1182-2018</span></div>
+                <div class="frame-demo" id="frame-demo"></div>
+                <div class="frame-parts" id="frame-parts"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">常用修饰符与公差原则</div>
+                <div class="mod-grid" id="mod-grid"></div>
+                <p class="tiny-note">独立原则为默认：尺寸与几何要求各自独立，<strong>不加任何关系符号</strong>。基准符号用加粗短划线连实心/空心三角与字母框（A、B、C），公共基准写作 A-B。</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">检测方法速查</div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>项目</th><th>常用量具 / 仪器</th><th>检测要点</th></tr></thead>
+                        <tbody id="metrology-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card tip-card">
+                <div class="card-title">标准体系提示</div>
+                <p class="tiny-note">本页符号按 GB/T 1182-2018（与 ISO 1101 一致），未注值按 GB/T 1184-1996（等效 ISO 2768-2:1989）。涉外图纸按 ASME Y14.5 标注时需注意差异：ASME Y14.5-2018 已取消同轴度与对称度，改用位置度、轮廓度或跳动表达；符号外形个别也不同，须以图纸注明标准为准。</p>
+            </div>
+        </section>
+
+        <!-- 8：GB/T 1184 附录 B 注出公差值表 -->
+        <section id="tab8" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-tab8">
+            <div class="card intro-card">
+                <div class="card-title">注出公差值速查 <span class="tag tag-accent">GB/T 1184-1996 附录 B</span></div>
+                <p class="lead">图样上用公差框格单独注出形位公差时，按公差等级与主参数查表取值（单位 μm）。选择表、等级并输入主参数，自动定位对应数值。</p>
+                <div class="appb-tabs" id="appb-table-tabs"></div>
+                <div class="gen-controls appb-controls">
+                    <div class="gen-field">
+                        <label>公差等级</label>
+                        <select id="appb-grade"></select>
+                    </div>
+                    <div class="gen-field">
+                        <label for="appb-size">主参数 <span id="appb-param-label"></span>（mm）</label>
+                        <input type="number" id="appb-size" value="50" min="0.01" step="1">
+                    </div>
+                    <div class="gen-field gen-action">
+                        <label>&nbsp;</label>
+                        <button type="button" class="btn-copy" id="copy-appb">复制查询结果</button>
+                    </div>
+                </div>
+                <div class="quick-row" id="appb-quick"></div>
+                <div class="appb-result" id="appb-result"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span id="appb-table-title"></span> <span class="muted">单位 μm · 当前等级行与参数段已高亮</span></div>
+                <div class="table-wrap appb-table-wrap" id="appb-table"></div>
+                <p class="clause" id="appb-param-note"></p>
+                <div class="note-block" id="appb-note"></div>
+            </div>
+        </section>
+
+        <!-- 9：形位公差与尺寸公差对应关系 -->
+        <section id="tab9" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-tab9">
+            <div class="card intro-card">
+                <div class="card-title">由尺寸公差 IT 反查形位公差 <span class="tag tag-accent">IT ↔ 形位等级</span></div>
+                <p class="lead">输入尺寸公差等级与基本尺寸，先按 GB/T 1800.1 查得尺寸公差 T，再按等级对应关系给出各形位公差项目的对应等级与 GB/T 1184 附录 B 标准公差值。</p>
+                <div class="gen-controls it-controls">
+                    <div class="gen-field">
+                        <label for="it-grade">尺寸公差等级</label>
+                        <select id="it-grade"></select>
+                    </div>
+                    <div class="gen-field">
+                        <label for="it-size">基本尺寸（mm）</label>
+                        <input type="number" id="it-size" value="50" min="0.01" step="1">
+                    </div>
+                    <div class="gen-field gen-action">
+                        <label>&nbsp;</label>
+                        <button type="button" class="btn-copy" id="copy-it">复制对应结果</button>
+                    </div>
+                </div>
+                <div class="quick-row" id="it-quick"></div>
+                <div id="it-result" class="it-result"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">公差等级对应关系表 <span class="muted">形位公差等级 ↔ 尺寸公差等级 IT</span></div>
+                <div class="appb-tabs" id="corr-tabs"></div>
+                <div class="table-wrap corr-table-wrap" id="corr-table"></div>
+                <div class="note-block" id="corr-note"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">公差原则：形位与尺寸如何联动 <span class="tag">GB/T 1182 · GB/T 16671</span></div>
+                <div class="table-wrap" id="principle-table"></div>
+                <div class="note-block">
+                    <strong>取值经验：</strong>形状公差 t 应小于尺寸公差 T（一般取 T 的 10%～30%），否则形状误差已被尺寸包容，单独标注无意义；方向/位置公差通常取 T 的 25%～50%。默认按独立原则分别检验，只有标注 ⓔ / Ⓜ / Ⓛ / Ⓡ 时二者才发生补偿关系。
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">未注尺寸公差与未注形位公差的搭配</div>
+                <div class="table-wrap" id="general-pair-table"></div>
+                <p class="tiny-note">图样标题栏或技术要求可合并标注，例如「未注尺寸公差按 GB/T 1804-m，未注形位公差按 GB/T 1184-K」，简写为 mK。</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        依据：GB/T 1184-1996《形状和位置公差 未注公差值》（第 5 章 H/K/L 未注值、附录 B 注出值）、GB/T 1182-2018《产品几何技术规范(GPS) 几何公差》、GB/T 16671-2018 · 数值核对 2026-12-29 · 关键判定以标准原文为准
+    </footer>
+</div>
+
+<!-- 详情弹层 -->
+<div class="modal-backdrop" id="detail-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-head">
+            <div class="modal-title-wrap" id="modal-title"></div>
+            <button type="button" class="modal-close" id="modal-close" aria-label="关闭">×</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+    </div>
+</div>
+
+<script src="gdt-data.js"></script>
+<script src="gdt-svg.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

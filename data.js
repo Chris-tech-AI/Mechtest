@@ -38,6 +38,10 @@ var ITEMS = [
     desc: 'GB/T 1800 极限偏差查询，孔轴配合性质与间隙量速算。',
     descEn: 'GB/T 1800 limit deviations, hole/shaft fit classes and clearance calculations.',
     url: '12-Tolerance/index.html' },
+  { name: '形位公差', en: 'GD&T / Geometrical Tolerance', group: 'general', icon: 'gdt',
+    desc: 'GB/T 1184 未注公差 H/K/L 查表，GB/T 1182 十四项形位公差速查与选型。',
+    descEn: 'GB/T 1184 general geometrical tolerances (H/K/L) and GB/T 1182 14 GD&T symbols with selection guide.',
+    url: '13-GDandT/index.html' },
 
   /* ---------- 传动件 ---------- */
   { name: '带传动',   en: 'Belt Drive',          group: 'drive',    icon: 'belt',
@@ -90,6 +94,7 @@ var ITEMS = [
 var ICONS = {
   convert:   '<circle cx="6.5" cy="12" r="3.2"/><circle cx="17.5" cy="12" r="3.2"/><path d="M6.5 8.8h11M6.5 15.2h11"/>',
   tolerance: '<path d="M5 6v12M19 6v12"/><path d="M5 12h14"/><path d="M7.6 10.2 5.4 12l2.2 1.8M16.4 10.2l2.2 1.8-2.2 1.8"/>',
+  gdt:       '<path d="M3.5 19h17M9 6v13"/><circle cx="16.5" cy="8.5" r="3.2"/>',
   belt:      '<circle cx="6.5" cy="12" r="3.4"/><circle cx="17.5" cy="12" r="3.4"/><path d="M6.5 8.6h11M6.5 15.4h11"/><path d="M6.5 12h1.6M15.9 12h1.6"/>',
   chain:     '<circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/><path d="M6 9h12M6 15h12" stroke-dasharray="2 2.2"/>',
   gear:      '<circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M18.6 5.4l-2.1 2.1M7.5 16.5l-2.1 2.1"/>',
